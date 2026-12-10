@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE riflspec SYSTEM "../rifl-JavaBytecode-1.0.dtd">
+<riflspec>
+  <interfacespec>
+  </interfacespec>
+  <domains>
+<domain name="high"/>
+<domain name="low"/>
+</domains>
+  <flowrelation>
+  <flow from="low" to="high"/>
+</flowrelation>
+  <domainassignment>
+    <assign domain="high" handle="h"/>
+    <assign domain="low" handle="l"/>
+  </domainassignment>
+</riflspec>
+

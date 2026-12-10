@@ -1,0 +1,29 @@
+{
+    "proof_tree": {
+        "rule": "T-Conditional",
+        "judgement": "Γ,pc ⊢ if lo>0 then w=w*2",
+        "premises": [
+            {
+            "rule": "T-Assign",
+            "judgement": "Γ,low U pc ⊢ w = w*2",
+            "premises": [ { } , {} ]
+            },
+            {
+            "rule": "T-Expr",
+            "judgement": "Γ ⊢ lo >0 : low",
+            "premises": [
+                {
+                "rule": "T-Const",
+                "judgement": "Γ ⊢ 0 : low",
+                "premises": []
+                },
+                {
+                "rule": "T-Var",
+                "judgement": "Γ ⊢ lo : low",
+                "premises": ["Γ(lo) = low"]
+                }
+            ]
+        }
+    ]
+  }
+}
