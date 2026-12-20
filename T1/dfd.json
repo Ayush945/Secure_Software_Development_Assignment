@@ -24,8 +24,8 @@
         "cells": [
           {
             "position": {
-              "x": 240.0000000000017,
-              "y": -560.0000000000002
+              "x": 230.0000000000017,
+              "y": -559.9999999999986
             },
             "size": {
               "width": 520,
@@ -47,7 +47,6 @@
               "isTrustBoundary": true,
               "hasOpenThreats": false,
               "crossingFlows": [
-                "fe3a5b80-d42b-43da-aee6-b8fade562870",
                 "6eca8286-e696-4fae-aaea-fdbd1b73a532",
                 "927b30c1-0197-4020-b437-1bb78d09dccf",
                 "87d2f98a-22f5-48c1-80c2-538145feaab3",
@@ -58,7 +57,6 @@
                 "2edd5626-dbb2-4805-9e14-df19f2f25727",
                 "ca086e05-ff65-4d7e-a31b-b6be78c4fb15",
                 "390a2eee-ca6f-48fb-95c3-ca60b00f8625",
-                "c526dbd4-f61a-49ce-a16c-a0325b39b241",
                 "64340473-cf1e-4d90-b683-d78a725301a1",
                 "2c960eb8-c25e-4020-8eed-c965639583cd",
                 "806165cd-e7dd-49dd-ae4c-9471ab91b31b",
@@ -78,6 +76,8 @@
                 "d877bb91-4629-4e72-9863-bcdd788ddb1d",
                 "ffc12729-4ea0-4f66-906f-5a2c902dd733",
                 "d7179b3f-83eb-4731-b845-2a1b5eb2aac2",
+                "c526dbd4-f61a-49ce-a16c-a0325b39b241",
+                "fe3a5b80-d42b-43da-aee6-b8fade562870",
                 "fceea4b3-66aa-4f15-bf4f-c2687476b5d5"
               ],
               "containedElements": [
@@ -633,7 +633,7 @@
           {
             "position": {
               "x": 540,
-              "y": -460
+              "y": -380
             },
             "size": {
               "width": 60,
@@ -1046,8 +1046,8 @@
           },
           {
             "position": {
-              "x": 610,
-              "y": 420
+              "x": 560,
+              "y": 340
             },
             "size": {
               "width": 60,
@@ -1254,7 +1254,7 @@
           {
             "position": {
               "x": 600,
-              "y": 720
+              "y": 770
             },
             "size": {
               "width": 60,
@@ -1460,8 +1460,8 @@
           },
           {
             "position": {
-              "x": 1080,
-              "y": -280
+              "x": 1040,
+              "y": -290
             },
             "size": {
               "width": 120,
@@ -1647,61 +1647,8 @@
             "shape": "flow",
             "attrs": {
               "line": {
-                "stroke": "#333333",
-                "targetMarker": {
-                  "name": "block"
-                },
-                "sourceMarker": {
-                  "name": "block"
-                },
-                "strokeDasharray": null
-              }
-            },
-            "width": 200,
-            "height": 100,
-            "zIndex": 10,
-            "connector": "smooth",
-            "data": {
-              "type": "tm.Flow",
-              "name": "event_search_request",
-              "description": "",
-              "outOfScope": false,
-              "isTrustBoundary": false,
-              "reasonOutOfScope": "",
-              "hasOpenThreats": false,
-              "isBidirectional": true,
-              "isEncrypted": true,
-              "isPublicNetwork": false,
-              "protocol": "HTTPS",
-              "threats": [],
-              "trustBoundaryIds": [
-                "fff56487-a3e3-4a04-ae6a-d0d46e12b261"
-              ]
-            },
-            "labels": [
-              "event_search_request"
-            ],
-            "id": "fe3a5b80-d42b-43da-aee6-b8fade562870",
-            "source": {
-              "cell": "4b4847cd-1377-459c-bb47-e4fa0145b132",
-              "port": "43c2a95d-b17c-4a3d-b6aa-cea342276820"
-            },
-            "target": {
-              "cell": "c93d0bd8-8f45-48cd-aa56-cc91285a5eb3",
-              "port": "d68b6684-98b4-4079-bd27-6a6477273b6b"
-            },
-            "vertices": [
-              {
-                "x": 200,
-                "y": -70
-              }
-            ]
-          },
-          {
-            "shape": "flow",
-            "attrs": {
-              "line": {
-                "stroke": "#333333",
+                "stroke": "red",
+                "strokeWidth": 2.5,
                 "targetMarker": {
                   "name": "block"
                 },
@@ -1722,15 +1669,60 @@
               "outOfScope": false,
               "isTrustBoundary": false,
               "reasonOutOfScope": "",
-              "hasOpenThreats": false,
+              "hasOpenThreats": true,
               "isBidirectional": true,
               "isEncrypted": true,
               "isPublicNetwork": false,
               "protocol": "HTTPS",
-              "threats": [],
+              "threats": [
+                {
+                  "id": "a247814e-6bf9-4409-ac5a-8f96e40531af",
+                  "title": "New STRIDE threat",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Tampering",
+                  "description": "Ticket id swapped to move a ticket the caller does not own; recipient value manipulated.",
+                  "mitigation": "Object-level ownership checks\nStrict schema validation of all input\nRecipient validation with uniform error",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 92,
+                  "score": ""
+                },
+                {
+                  "id": "2ab6d310-6bfc-49a4-b793-5b8945d1ca1d",
+                  "title": "New STRIDE threat",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Information disclosure",
+                  "description": "Responses reveal whether a username or email is registered.",
+                  "mitigation": "Recipient validation with uniform error\nRate limiting of sensitive endpoints",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 93,
+                  "score": ""
+                },
+                {
+                  "id": "2de8404b-53e5-45b1-873e-79ccdc2ce51b",
+                  "title": "New STRIDE threat",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Denial of service",
+                  "description": "Automated recipient guessing loop.",
+                  "mitigation": "Rate limiting of sensitive endpoints",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 94,
+                  "score": ""
+                }
+              ],
               "trustBoundaryIds": [
                 "fff56487-a3e3-4a04-ae6a-d0d46e12b261"
-              ]
+              ],
+              "threatFrequency": {
+                "tampering": 1,
+                "informationDisclosure": 1,
+                "denialOfService": 1
+              }
             },
             "labels": [
               "transfer_request"
@@ -1755,7 +1747,8 @@
             "shape": "flow",
             "attrs": {
               "line": {
-                "stroke": "#333333",
+                "stroke": "red",
+                "strokeWidth": 2.5,
                 "targetMarker": {
                   "name": "block"
                 },
@@ -1776,15 +1769,60 @@
               "outOfScope": false,
               "isTrustBoundary": false,
               "reasonOutOfScope": "",
-              "hasOpenThreats": false,
+              "hasOpenThreats": true,
               "isBidirectional": true,
               "isEncrypted": true,
               "isPublicNetwork": false,
               "protocol": "HTTPS",
-              "threats": [],
+              "threats": [
+                {
+                  "id": "453c1901-04a7-4142-84bb-6421262d99ab",
+                  "title": "New STRIDE threat",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Tampering",
+                  "description": "Headers or query altered to list another user's tickets.",
+                  "mitigation": "Bearer-token authentication decorator\nObject-level ownership checks",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 86,
+                  "score": ""
+                },
+                {
+                  "id": "875a0340-eb96-49de-88ad-5ffb3e26fc07",
+                  "title": "New STRIDE threat",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Information disclosure",
+                  "description": "Other users' tickets included in the list.",
+                  "mitigation": "Object-level ownership checks\nExplicit response serialisation\nHTTPS enforcement and security headers",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 87,
+                  "score": ""
+                },
+                {
+                  "id": "33340976-3c03-4bfb-aa04-66a82340f25d",
+                  "title": "New STRIDE threat",
+                  "status": "Open",
+                  "severity": "Low",
+                  "type": "Denial of service",
+                  "description": "Repeated listing requests.",
+                  "mitigation": "Rate limiting of sensitive endpoints",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 88,
+                  "score": ""
+                }
+              ],
               "trustBoundaryIds": [
                 "fff56487-a3e3-4a04-ae6a-d0d46e12b261"
-              ]
+              ],
+              "threatFrequency": {
+                "tampering": 1,
+                "informationDisclosure": 1,
+                "denialOfService": 1
+              }
             },
             "labels": [
               "ticket_list_request"
@@ -1809,7 +1847,8 @@
             "shape": "flow",
             "attrs": {
               "line": {
-                "stroke": "#333333",
+                "stroke": "red",
+                "strokeWidth": 2.5,
                 "targetMarker": {
                   "name": "block"
                 },
@@ -1830,16 +1869,61 @@
               "outOfScope": false,
               "isTrustBoundary": false,
               "reasonOutOfScope": "",
-              "hasOpenThreats": false,
+              "hasOpenThreats": true,
               "isBidirectional": false,
               "isEncrypted": false,
               "isPublicNetwork": false,
               "protocol": "SQL (local)",
-              "threats": [],
+              "threats": [
+                {
+                  "id": "4b762465-d4f7-4d9f-89ea-d777078e101c",
+                  "title": "New STRIDE threat",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Tampering",
+                  "description": "Ticket stored with wrong owner or price, or without the seat decrement.",
+                  "mitigation": "Server-side price and promo calculation\nAtomic seat decrement in one transaction",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 131,
+                  "score": ""
+                },
+                {
+                  "id": "ffc65ea0-0c8c-4f32-bbc7-4f2ecab39262",
+                  "title": "New STRIDE threat",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Information disclosure",
+                  "description": "Owner and price data readable at rest.",
+                  "mitigation": "Database connection and file hardening",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 132,
+                  "score": ""
+                },
+                {
+                  "id": "f4bd4c66-3532-46d0-947a-936bca29b270",
+                  "title": "New STRIDE threat",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Denial of service",
+                  "description": "Ticket flood beyond capacity.",
+                  "mitigation": "Atomic seat decrement in one transaction\nDatabase integrity constraints",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 133,
+                  "score": ""
+                }
+              ],
               "trustBoundaryIds": [
                 "fff56487-a3e3-4a04-ae6a-d0d46e12b261",
                 "0ec909da-fe05-4809-a631-6b3370515933"
-              ]
+              ],
+              "threatFrequency": {
+                "tampering": 1,
+                "informationDisclosure": 1,
+                "denialOfService": 1
+              }
             },
             "labels": [
               "ticket_record"
@@ -1855,12 +1939,8 @@
             },
             "vertices": [
               {
-                "x": 640,
-                "y": 460
-              },
-              {
-                "x": 740,
-                "y": 360
+                "x": 690,
+                "y": 480
               }
             ]
           },
@@ -1868,7 +1948,8 @@
             "shape": "flow",
             "attrs": {
               "line": {
-                "stroke": "#333333",
+                "stroke": "red",
+                "strokeWidth": 2.5,
                 "targetMarker": {
                   "name": "block"
                 },
@@ -1889,15 +1970,60 @@
               "outOfScope": false,
               "isTrustBoundary": false,
               "reasonOutOfScope": "",
-              "hasOpenThreats": false,
+              "hasOpenThreats": true,
               "isBidirectional": true,
               "isEncrypted": true,
               "isPublicNetwork": false,
               "protocol": "HTTPS",
-              "threats": [],
+              "threats": [
+                {
+                  "id": "f34df994-1226-43d7-8cb6-173dbd193c50",
+                  "title": "New STRIDE threat",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Tampering",
+                  "description": "Body sets protected fields (seats_left, published, organizer) or invalid values (negative price, zero capacity, bad date).",
+                  "mitigation": "Strict schema validation of all input\nDatabase integrity constraints",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 65,
+                  "score": ""
+                },
+                {
+                  "id": "5178a0c8-8319-49c5-8dc4-6e2ecfc3eef2",
+                  "title": "New STRIDE threat",
+                  "status": "Open",
+                  "severity": "Low",
+                  "type": "Information disclosure",
+                  "description": "Draft event details read in transit.",
+                  "mitigation": "HTTPS enforcement and security headers",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 66,
+                  "score": ""
+                },
+                {
+                  "id": "4ebba87f-1c63-46fb-afd5-9bdd7aa0b564",
+                  "title": "New STRIDE threat",
+                  "status": "Open",
+                  "severity": "Low",
+                  "type": "Denial of service",
+                  "description": "Flood of events or oversized descriptions.",
+                  "mitigation": "Rate limiting of sensitive endpoints\nRequest-size and input-length limits",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 67,
+                  "score": ""
+                }
+              ],
               "trustBoundaryIds": [
                 "fff56487-a3e3-4a04-ae6a-d0d46e12b261"
-              ]
+              ],
+              "threatFrequency": {
+                "tampering": 1,
+                "informationDisclosure": 1,
+                "denialOfService": 1
+              }
             },
             "labels": [
               "create_event_request"
@@ -1913,8 +2039,8 @@
             },
             "vertices": [
               {
-                "x": 150,
-                "y": -410
+                "x": 200,
+                "y": -500
               }
             ]
           },
@@ -1922,7 +2048,8 @@
             "shape": "flow",
             "attrs": {
               "line": {
-                "stroke": "#333333",
+                "stroke": "red",
+                "strokeWidth": 2.5,
                 "targetMarker": {
                   "name": "block"
                 },
@@ -1943,16 +2070,61 @@
               "outOfScope": false,
               "isTrustBoundary": false,
               "reasonOutOfScope": "",
-              "hasOpenThreats": false,
+              "hasOpenThreats": true,
               "isBidirectional": true,
               "isEncrypted": false,
               "isPublicNetwork": false,
               "protocol": "SQL (local)",
-              "threats": [],
+              "threats": [
+                {
+                  "id": "69342a79-a33e-4c6b-9ca0-990d3b94a842",
+                  "title": "New STRIDE threat",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Tampering",
+                  "description": "SQL injection through the search term or ids.",
+                  "mitigation": "Parameterised queries via ORM",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 119,
+                  "score": ""
+                },
+                {
+                  "id": "caf2084d-7abf-4951-a3d6-79c324f7b090",
+                  "title": "New STRIDE threat",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Information disclosure",
+                  "description": "Unpublished events returned to unauthorised callers.",
+                  "mitigation": "Published-only visibility filter\nObject-level ownership checks",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 120,
+                  "score": ""
+                },
+                {
+                  "id": "48e87043-0e5a-44c3-8f26-00c12ffbed7d",
+                  "title": "New STRIDE threat",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Denial of service",
+                  "description": "Unbounded LIKE scans.",
+                  "mitigation": "Request-size and input-length limits\nRate limiting of sensitive endpoints",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 121,
+                  "score": ""
+                }
+              ],
               "trustBoundaryIds": [
                 "fff56487-a3e3-4a04-ae6a-d0d46e12b261",
                 "0ec909da-fe05-4809-a631-6b3370515933"
-              ]
+              ],
+              "threatFrequency": {
+                "tampering": 1,
+                "informationDisclosure": 1,
+                "denialOfService": 1
+              }
             },
             "labels": [
               "event_query"
@@ -1977,7 +2149,8 @@
             "shape": "flow",
             "attrs": {
               "line": {
-                "stroke": "#333333",
+                "stroke": "red",
+                "strokeWidth": 2.5,
                 "targetMarker": {
                   "name": "block"
                 },
@@ -1998,16 +2171,61 @@
               "outOfScope": false,
               "isTrustBoundary": false,
               "reasonOutOfScope": "",
-              "hasOpenThreats": false,
+              "hasOpenThreats": true,
               "isBidirectional": true,
               "isEncrypted": false,
               "isPublicNetwork": false,
               "protocol": "SQL (local)",
-              "threats": [],
+              "threats": [
+                {
+                  "id": "db99970d-18a6-4c19-8430-8b96476dac77",
+                  "title": "New STRIDE threat",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Tampering",
+                  "description": "Read-then-write race on seats_left lets two buyers take the last seat.",
+                  "mitigation": "Atomic seat decrement in one transaction",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 125,
+                  "score": ""
+                },
+                {
+                  "id": "02d20935-af2d-439f-8ada-a1d0c8211a09",
+                  "title": "New STRIDE threat",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Information disclosure",
+                  "description": "Query exposes promo codes of other events.",
+                  "mitigation": "Parameterised queries via ORM\nServer-side price and promo calculation",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 126,
+                  "score": ""
+                },
+                {
+                  "id": "31ce542a-9ecf-4c96-8d63-61f966eccc60",
+                  "title": "New STRIDE threat",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Denial of service",
+                  "description": "Long transactions lock the event row.",
+                  "mitigation": "Atomic seat decrement in one transaction\nRate limiting of sensitive endpoints",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 127,
+                  "score": ""
+                }
+              ],
               "trustBoundaryIds": [
                 "fff56487-a3e3-4a04-ae6a-d0d46e12b261",
                 "0ec909da-fe05-4809-a631-6b3370515933"
-              ]
+              ],
+              "threatFrequency": {
+                "tampering": 1,
+                "informationDisclosure": 1,
+                "denialOfService": 1
+              }
             },
             "labels": [
               "purchase_query"
@@ -2023,8 +2241,8 @@
             },
             "vertices": [
               {
-                "x": 1100,
-                "y": 180
+                "x": 1240,
+                "y": 30
               }
             ]
           },
@@ -2032,7 +2250,8 @@
             "shape": "flow",
             "attrs": {
               "line": {
-                "stroke": "#333333",
+                "stroke": "red",
+                "strokeWidth": 2.5,
                 "targetMarker": {
                   "name": "block"
                 },
@@ -2053,15 +2272,60 @@
               "outOfScope": false,
               "isTrustBoundary": false,
               "reasonOutOfScope": "",
-              "hasOpenThreats": false,
+              "hasOpenThreats": true,
               "isBidirectional": true,
               "isEncrypted": true,
               "isPublicNetwork": false,
               "protocol": "HTTPS",
-              "threats": [],
+              "threats": [
+                {
+                  "id": "f814a90c-01a3-4c9c-93df-988d9442a08a",
+                  "title": "New STRIDE threat",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Tampering",
+                  "description": "Credentials or the returned token altered in transit.",
+                  "mitigation": "HTTPS enforcement and security headers\nStrict schema validation of all input",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 56,
+                  "score": ""
+                },
+                {
+                  "id": "84a0d7a2-c2a7-48d1-8a94-97df5fd72488",
+                  "title": "New STRIDE threat",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Information disclosure",
+                  "description": "Organizer credentials or token sniffed, giving organizer privileges.",
+                  "mitigation": "HTTPS enforcement and security headers\nLogin throttling and uniform failure message",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 57,
+                  "score": ""
+                },
+                {
+                  "id": "b9000a69-b69c-4b76-9736-a754521af33c",
+                  "title": "New STRIDE threat",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Denial of service",
+                  "description": "Brute force against high-value organizer accounts.",
+                  "mitigation": "Login throttling and uniform failure message\nRate limiting of sensitive endpoints",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 58,
+                  "score": ""
+                }
+              ],
               "trustBoundaryIds": [
                 "fff56487-a3e3-4a04-ae6a-d0d46e12b261"
-              ]
+              ],
+              "threatFrequency": {
+                "tampering": 1,
+                "informationDisclosure": 1,
+                "denialOfService": 1
+              }
             },
             "labels": [
               "organizer_login_request"
@@ -2077,8 +2341,8 @@
             },
             "vertices": [
               {
-                "x": 330,
-                "y": -40
+                "x": 410,
+                "y": -150
               },
               {
                 "x": 600,
@@ -2090,7 +2354,8 @@
             "shape": "flow",
             "attrs": {
               "line": {
-                "stroke": "#333333",
+                "stroke": "red",
+                "strokeWidth": 2.5,
                 "targetMarker": {
                   "name": "block"
                 },
@@ -2111,15 +2376,60 @@
               "outOfScope": false,
               "isTrustBoundary": false,
               "reasonOutOfScope": "",
-              "hasOpenThreats": false,
+              "hasOpenThreats": true,
               "isBidirectional": true,
               "isEncrypted": true,
               "isPublicNetwork": false,
               "protocol": "HTTPS",
-              "threats": [],
+              "threats": [
+                {
+                  "id": "ef02d34d-cd20-4b51-85d1-8b21283f731f",
+                  "title": "New STRIDE threat",
+                  "status": "Open",
+                  "severity": "Low",
+                  "type": "Tampering",
+                  "description": "Non-integer or tampered event id.",
+                  "mitigation": "Strict schema validation of all input",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 80,
+                  "score": ""
+                },
+                {
+                  "id": "7ec84824-d853-4939-9dcc-a8900f666e29",
+                  "title": "New STRIDE threat",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Information disclosure",
+                  "description": "Unpublished event revealed; 403 vs 404 differences leak existence.",
+                  "mitigation": "Published-only visibility filter\nUniform, non-verbose error handling",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 81,
+                  "score": ""
+                },
+                {
+                  "id": "dffa92a6-61d0-43e7-ae97-3de26c4eb40e",
+                  "title": "New STRIDE threat",
+                  "status": "Open",
+                  "severity": "Low",
+                  "type": "Denial of service",
+                  "description": "Event id enumeration and scraping.",
+                  "mitigation": "Rate limiting of sensitive endpoints",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 82,
+                  "score": ""
+                }
+              ],
               "trustBoundaryIds": [
                 "fff56487-a3e3-4a04-ae6a-d0d46e12b261"
-              ]
+              ],
+              "threatFrequency": {
+                "tampering": 1,
+                "informationDisclosure": 1,
+                "denialOfService": 1
+              }
             },
             "labels": [
               "attendee_event_view_request"
@@ -2135,8 +2445,8 @@
             },
             "vertices": [
               {
-                "x": 300,
-                "y": -100
+                "x": 470,
+                "y": -150
               }
             ]
           },
@@ -2144,7 +2454,8 @@
             "shape": "flow",
             "attrs": {
               "line": {
-                "stroke": "#333333",
+                "stroke": "red",
+                "strokeWidth": 2.5,
                 "targetMarker": {
                   "name": "block"
                 },
@@ -2165,15 +2476,60 @@
               "outOfScope": false,
               "isTrustBoundary": false,
               "reasonOutOfScope": "",
-              "hasOpenThreats": false,
+              "hasOpenThreats": true,
               "isBidirectional": true,
               "isEncrypted": true,
               "isPublicNetwork": false,
               "protocol": "HTTPS",
-              "threats": [],
+              "threats": [
+                {
+                  "id": "7c16b08b-9f33-4fa4-be5a-8aaff615c192",
+                  "title": "New STRIDE threat",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Tampering",
+                  "description": "Forged promo_code values, extra fields (price, seats) or wrong types.",
+                  "mitigation": "Strict schema validation of all input\nServer-side price and promo calculation",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 83,
+                  "score": ""
+                },
+                {
+                  "id": "6f3e8c7a-b6c8-433c-a1f6-7f8987aa068a",
+                  "title": "New STRIDE threat",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Information disclosure",
+                  "description": "Token and promo code captured in transit.",
+                  "mitigation": "HTTPS enforcement and security headers",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 84,
+                  "score": ""
+                },
+                {
+                  "id": "a206568a-a68c-41e4-9911-cc7ced333bfe",
+                  "title": "New STRIDE threat",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Denial of service",
+                  "description": "Burst of purchases to drain seats or lock the event row.",
+                  "mitigation": "Rate limiting of sensitive endpoints\nAtomic seat decrement in one transaction",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 85,
+                  "score": ""
+                }
+              ],
               "trustBoundaryIds": [
                 "fff56487-a3e3-4a04-ae6a-d0d46e12b261"
-              ]
+              ],
+              "threatFrequency": {
+                "tampering": 1,
+                "informationDisclosure": 1,
+                "denialOfService": 1
+              }
             },
             "labels": [
               "purchase_request"
@@ -2198,7 +2554,8 @@
             "shape": "flow",
             "attrs": {
               "line": {
-                "stroke": "#333333",
+                "stroke": "red",
+                "strokeWidth": 2.5,
                 "targetMarker": {
                   "name": "block"
                 },
@@ -2219,15 +2576,60 @@
               "outOfScope": false,
               "isTrustBoundary": false,
               "reasonOutOfScope": "",
-              "hasOpenThreats": false,
+              "hasOpenThreats": true,
               "isBidirectional": true,
               "isEncrypted": true,
               "isPublicNetwork": false,
               "protocol": "HTTPS",
-              "threats": [],
+              "threats": [
+                {
+                  "id": "bcb48577-7e9a-497f-9d48-bd19db541a82",
+                  "title": "New STRIDE threat",
+                  "status": "Open",
+                  "severity": "Low",
+                  "type": "Tampering",
+                  "description": "Forged logout to end another user's session (needs their token).",
+                  "mitigation": "Bearer-token authentication decorator",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 59,
+                  "score": ""
+                },
+                {
+                  "id": "0323b211-8d39-4763-9ebd-7d884d686a6e",
+                  "title": "New STRIDE threat",
+                  "status": "Open",
+                  "severity": "Low",
+                  "type": "Information disclosure",
+                  "description": "Bearer token exposed in URLs, logs or intermediaries.",
+                  "mitigation": "HTTPS enforcement and security headers\nSecurity audit logging and transfer history",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 60,
+                  "score": ""
+                },
+                {
+                  "id": "151da3ed-c21c-4e07-8cb8-01cfa9648832",
+                  "title": "New STRIDE threat",
+                  "status": "Open",
+                  "severity": "Low",
+                  "type": "Denial of service",
+                  "description": "Repeated logout calls create database write load.",
+                  "mitigation": "Rate limiting of sensitive endpoints",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 61,
+                  "score": ""
+                }
+              ],
               "trustBoundaryIds": [
                 "fff56487-a3e3-4a04-ae6a-d0d46e12b261"
-              ]
+              ],
+              "threatFrequency": {
+                "tampering": 1,
+                "informationDisclosure": 1,
+                "denialOfService": 1
+              }
             },
             "labels": [
               "attendee_logout_request"
@@ -2246,61 +2648,8 @@
             "shape": "flow",
             "attrs": {
               "line": {
-                "stroke": "#333333",
-                "targetMarker": {
-                  "name": "block"
-                },
-                "sourceMarker": {
-                  "name": "block"
-                },
-                "strokeDasharray": null
-              }
-            },
-            "width": 200,
-            "height": 100,
-            "zIndex": 10,
-            "connector": "smooth",
-            "data": {
-              "type": "tm.Flow",
-              "name": "attendee_login_request",
-              "description": "",
-              "outOfScope": false,
-              "isTrustBoundary": false,
-              "reasonOutOfScope": "",
-              "hasOpenThreats": false,
-              "isBidirectional": true,
-              "isEncrypted": true,
-              "isPublicNetwork": false,
-              "protocol": "HTTPS",
-              "threats": [],
-              "trustBoundaryIds": [
-                "fff56487-a3e3-4a04-ae6a-d0d46e12b261"
-              ]
-            },
-            "labels": [
-              "attendee_login_request"
-            ],
-            "id": "c526dbd4-f61a-49ce-a16c-a0325b39b241",
-            "source": {
-              "cell": "4b4847cd-1377-459c-bb47-e4fa0145b132",
-              "port": "43c2a95d-b17c-4a3d-b6aa-cea342276820"
-            },
-            "target": {
-              "cell": "4c6bbea4-a376-4e3a-b93b-be592cef0a4e",
-              "port": "d68b6684-98b4-4079-bd27-6a6477273b6b"
-            },
-            "vertices": [
-              {
-                "x": 380,
-                "y": 110
-              }
-            ]
-          },
-          {
-            "shape": "flow",
-            "attrs": {
-              "line": {
-                "stroke": "#333333",
+                "stroke": "red",
+                "strokeWidth": 2.5,
                 "targetMarker": {
                   "name": "block"
                 },
@@ -2321,16 +2670,61 @@
               "outOfScope": false,
               "isTrustBoundary": false,
               "reasonOutOfScope": "",
-              "hasOpenThreats": false,
+              "hasOpenThreats": true,
               "isBidirectional": false,
               "isEncrypted": false,
               "isPublicNetwork": false,
               "protocol": "SQL (local)",
-              "threats": [],
+              "threats": [
+                {
+                  "id": "f1598caa-c79f-47ac-815e-d2e44c2fd81d",
+                  "title": "New STRIDE threat",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Tampering",
+                  "description": "Attacker-supplied values for protected fields; lost update when publishing.",
+                  "mitigation": "Strict schema validation of all input\nParameterised queries via ORM\nDatabase integrity constraints",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 122,
+                  "score": ""
+                },
+                {
+                  "id": "bd2a936d-e56f-44c8-bf61-260bd7315bea",
+                  "title": "New STRIDE threat",
+                  "status": "Open",
+                  "severity": "Low",
+                  "type": "Information disclosure",
+                  "description": "Database errors leak SQL or schema.",
+                  "mitigation": "Uniform, non-verbose error handling",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 123,
+                  "score": ""
+                },
+                {
+                  "id": "adbf48f9-c586-4875-a785-61eb4e9c56b8",
+                  "title": "New STRIDE threat",
+                  "status": "Open",
+                  "severity": "Low",
+                  "type": "Denial of service",
+                  "description": "Oversized writes.",
+                  "mitigation": "Request-size and input-length limits",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 124,
+                  "score": ""
+                }
+              ],
               "trustBoundaryIds": [
                 "fff56487-a3e3-4a04-ae6a-d0d46e12b261",
                 "0ec909da-fe05-4809-a631-6b3370515933"
-              ]
+              ],
+              "threatFrequency": {
+                "tampering": 1,
+                "informationDisclosure": 1,
+                "denialOfService": 1
+              }
             },
             "labels": [
               "event_data_write"
@@ -2349,7 +2743,8 @@
             "shape": "flow",
             "attrs": {
               "line": {
-                "stroke": "#333333",
+                "stroke": "red",
+                "strokeWidth": 2.5,
                 "targetMarker": {
                   "name": "block"
                 },
@@ -2370,15 +2765,60 @@
               "outOfScope": false,
               "isTrustBoundary": false,
               "reasonOutOfScope": "",
-              "hasOpenThreats": false,
+              "hasOpenThreats": true,
               "isBidirectional": true,
               "isEncrypted": true,
               "isPublicNetwork": false,
               "protocol": "HTTPS",
-              "threats": [],
+              "threats": [
+                {
+                  "id": "25e65d2a-1d7b-4b02-867c-2df0271a65f4",
+                  "title": "New STRIDE threat",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Tampering",
+                  "description": "Out-of-range discount_percent, duplicate code, or promo added to another organizer's event.",
+                  "mitigation": "Strict schema validation of all input\nDatabase integrity constraints\nObject-level ownership checks",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 71,
+                  "score": ""
+                },
+                {
+                  "id": "73244199-601a-4822-a31f-09d8ec0ab8e3",
+                  "title": "New STRIDE threat",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Information disclosure",
+                  "description": "Promo codes captured in transit.",
+                  "mitigation": "HTTPS enforcement and security headers",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 72,
+                  "score": ""
+                },
+                {
+                  "id": "e52576e4-67c3-4666-bca5-4f93bec21a90",
+                  "title": "New STRIDE threat",
+                  "status": "Open",
+                  "severity": "Low",
+                  "type": "Denial of service",
+                  "description": "Flood of codes on one event.",
+                  "mitigation": "Rate limiting of sensitive endpoints\nRequest-size and input-length limits",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 73,
+                  "score": ""
+                }
+              ],
               "trustBoundaryIds": [
                 "fff56487-a3e3-4a04-ae6a-d0d46e12b261"
-              ]
+              ],
+              "threatFrequency": {
+                "tampering": 1,
+                "informationDisclosure": 1,
+                "denialOfService": 1
+              }
             },
             "labels": [
               "add_promo_code_request"
@@ -2394,8 +2834,8 @@
             },
             "vertices": [
               {
-                "x": 230,
-                "y": -350
+                "x": 220,
+                "y": -400
               }
             ]
           },
@@ -2403,7 +2843,8 @@
             "shape": "flow",
             "attrs": {
               "line": {
-                "stroke": "#333333",
+                "stroke": "red",
+                "strokeWidth": 2.5,
                 "targetMarker": {
                   "name": "block"
                 },
@@ -2424,15 +2865,60 @@
               "outOfScope": false,
               "isTrustBoundary": false,
               "reasonOutOfScope": "",
-              "hasOpenThreats": false,
+              "hasOpenThreats": true,
               "isBidirectional": true,
               "isEncrypted": true,
               "isPublicNetwork": false,
               "protocol": "HTTPS",
-              "threats": [],
+              "threats": [
+                {
+                  "id": "db35d48c-618e-4475-8651-db2c497e9b96",
+                  "title": "New STRIDE threat",
+                  "status": "Open",
+                  "severity": "Low",
+                  "type": "Tampering",
+                  "description": "Forged logout to end an organizer's session (needs their token).",
+                  "mitigation": "Bearer-token authentication decorator",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 62,
+                  "score": ""
+                },
+                {
+                  "id": "354077f9-8551-48c4-863f-9dc226e552db",
+                  "title": "New STRIDE threat",
+                  "status": "Open",
+                  "severity": "Low",
+                  "type": "Information disclosure",
+                  "description": "Bearer token exposed in URLs, logs or intermediaries.",
+                  "mitigation": "HTTPS enforcement and security headers\nSecurity audit logging and transfer history",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 63,
+                  "score": ""
+                },
+                {
+                  "id": "df03d1cb-63e6-4bb5-a1f4-377044802372",
+                  "title": "New STRIDE threat",
+                  "status": "Open",
+                  "severity": "Low",
+                  "type": "Denial of service",
+                  "description": "Repeated logout calls create database write load.",
+                  "mitigation": "Rate limiting of sensitive endpoints",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 64,
+                  "score": ""
+                }
+              ],
               "trustBoundaryIds": [
                 "fff56487-a3e3-4a04-ae6a-d0d46e12b261"
-              ]
+              ],
+              "threatFrequency": {
+                "tampering": 1,
+                "informationDisclosure": 1,
+                "denialOfService": 1
+              }
             },
             "labels": [
               "organizer_logout_request"
@@ -2448,7 +2934,11 @@
             },
             "vertices": [
               {
-                "x": 520,
+                "x": 340,
+                "y": -280
+              },
+              {
+                "x": 600,
                 "y": -140
               }
             ]
@@ -2457,7 +2947,8 @@
             "shape": "flow",
             "attrs": {
               "line": {
-                "stroke": "#333333",
+                "stroke": "red",
+                "strokeWidth": 2.5,
                 "targetMarker": {
                   "name": "block"
                 },
@@ -2478,15 +2969,60 @@
               "outOfScope": false,
               "isTrustBoundary": false,
               "reasonOutOfScope": "",
-              "hasOpenThreats": false,
+              "hasOpenThreats": true,
               "isBidirectional": true,
               "isEncrypted": true,
               "isPublicNetwork": false,
               "protocol": "HTTPS",
-              "threats": [],
+              "threats": [
+                {
+                  "id": "ec34a0ce-e914-4f7e-aa72-e2692b5ea753",
+                  "title": "New STRIDE threat",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Tampering",
+                  "description": "Event id swapped to publish another organizer's event.",
+                  "mitigation": "Object-level ownership checks\nStrict schema validation of all input",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 68,
+                  "score": ""
+                },
+                {
+                  "id": "d942a535-1eac-4f64-8e0e-340c88f4146b",
+                  "title": "New STRIDE threat",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Information disclosure",
+                  "description": "Unpublished event data returned to a non-creator.",
+                  "mitigation": "Object-level ownership checks\nPublished-only visibility filter",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 69,
+                  "score": ""
+                },
+                {
+                  "id": "5e980809-d733-43ea-bcf1-94bbea0c509f",
+                  "title": "New STRIDE threat",
+                  "status": "Open",
+                  "severity": "Low",
+                  "type": "Denial of service",
+                  "description": "Repeated publish calls.",
+                  "mitigation": "Rate limiting of sensitive endpoints",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 70,
+                  "score": ""
+                }
+              ],
               "trustBoundaryIds": [
                 "fff56487-a3e3-4a04-ae6a-d0d46e12b261"
-              ]
+              ],
+              "threatFrequency": {
+                "tampering": 1,
+                "informationDisclosure": 1,
+                "denialOfService": 1
+              }
             },
             "labels": [
               "publish_event_request"
@@ -2502,8 +3038,8 @@
             },
             "vertices": [
               {
-                "x": 260,
-                "y": -310
+                "x": 230,
+                "y": -350
               }
             ]
           },
@@ -2511,7 +3047,8 @@
             "shape": "flow",
             "attrs": {
               "line": {
-                "stroke": "#333333",
+                "stroke": "red",
+                "strokeWidth": 2.5,
                 "targetMarker": {
                   "name": "block"
                 },
@@ -2532,16 +3069,61 @@
               "outOfScope": false,
               "isTrustBoundary": false,
               "reasonOutOfScope": "",
-              "hasOpenThreats": false,
+              "hasOpenThreats": true,
               "isBidirectional": true,
               "isEncrypted": false,
               "isPublicNetwork": false,
               "protocol": "SQL (local)",
-              "threats": [],
+              "threats": [
+                {
+                  "id": "6dad1682-eb47-41bf-a332-d8fd78138731",
+                  "title": "New STRIDE threat",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Tampering",
+                  "description": "Expired or logged-out token still accepted to view tickets.",
+                  "mitigation": "Opaque random session tokens, stored hashed, with expiry\nBearer-token authentication decorator",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 116,
+                  "score": ""
+                },
+                {
+                  "id": "4fc66b58-855d-4330-9c8d-d38993f1b091",
+                  "title": "New STRIDE threat",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Information disclosure",
+                  "description": "Lookup returns more session data than user id and role.",
+                  "mitigation": "Bearer-token authentication decorator",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 117,
+                  "score": ""
+                },
+                {
+                  "id": "95c5c308-7746-4cb5-9342-21d2a5b0b102",
+                  "title": "New STRIDE threat",
+                  "status": "Open",
+                  "severity": "Low",
+                  "type": "Denial of service",
+                  "description": "Per-request lookup load.",
+                  "mitigation": "Rate limiting of sensitive endpoints\nDatabase integrity constraints",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 118,
+                  "score": ""
+                }
+              ],
               "trustBoundaryIds": [
                 "fff56487-a3e3-4a04-ae6a-d0d46e12b261",
                 "0ec909da-fe05-4809-a631-6b3370515933"
-              ]
+              ],
+              "threatFrequency": {
+                "tampering": 1,
+                "informationDisclosure": 1,
+                "denialOfService": 1
+              }
             },
             "labels": [
               "access_token_check"
@@ -2566,7 +3148,8 @@
             "shape": "flow",
             "attrs": {
               "line": {
-                "stroke": "#333333",
+                "stroke": "red",
+                "strokeWidth": 2.5,
                 "targetMarker": {
                   "name": "block"
                 },
@@ -2587,16 +3170,61 @@
               "outOfScope": false,
               "isTrustBoundary": false,
               "reasonOutOfScope": "",
-              "hasOpenThreats": false,
+              "hasOpenThreats": true,
               "isBidirectional": true,
               "isEncrypted": false,
               "isPublicNetwork": false,
               "protocol": "SQL (local)",
-              "threats": [],
+              "threats": [
+                {
+                  "id": "ee7c12df-214b-4acc-9a09-ad36774084e8",
+                  "title": "New STRIDE threat",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Tampering",
+                  "description": "SQL injection through the ticket id.",
+                  "mitigation": "Parameterised queries via ORM\nStrict schema validation of all input",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 134,
+                  "score": ""
+                },
+                {
+                  "id": "b9bdb483-b0d7-4c94-a6f2-0491f07cae3d",
+                  "title": "New STRIDE threat",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Information disclosure",
+                  "description": "Query not scoped to owner returns others' tickets.",
+                  "mitigation": "Object-level ownership checks",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 135,
+                  "score": ""
+                },
+                {
+                  "id": "f252c1c9-458f-41b0-9a14-2daf19e42854",
+                  "title": "New STRIDE threat",
+                  "status": "Open",
+                  "severity": "Low",
+                  "type": "Denial of service",
+                  "description": "Unbounded listing requests.",
+                  "mitigation": "Rate limiting of sensitive endpoints",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 136,
+                  "score": ""
+                }
+              ],
               "trustBoundaryIds": [
                 "fff56487-a3e3-4a04-ae6a-d0d46e12b261",
                 "0ec909da-fe05-4809-a631-6b3370515933"
-              ]
+              ],
+              "threatFrequency": {
+                "tampering": 1,
+                "informationDisclosure": 1,
+                "denialOfService": 1
+              }
             },
             "labels": [
               "ticket_query"
@@ -2621,7 +3249,8 @@
             "shape": "flow",
             "attrs": {
               "line": {
-                "stroke": "#333333",
+                "stroke": "red",
+                "strokeWidth": 2.5,
                 "targetMarker": {
                   "name": "block"
                 },
@@ -2642,16 +3271,61 @@
               "outOfScope": false,
               "isTrustBoundary": false,
               "reasonOutOfScope": "",
-              "hasOpenThreats": false,
+              "hasOpenThreats": true,
               "isBidirectional": false,
               "isEncrypted": false,
               "isPublicNetwork": false,
               "protocol": "SQL (local)",
-              "threats": [],
+              "threats": [
+                {
+                  "id": "58b264cb-e352-4b3a-90d8-2300247b5746",
+                  "title": "New STRIDE threat",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Tampering",
+                  "description": "Owner overwritten on a ticket the caller does not own, or two transfers of one ticket both succeed.",
+                  "mitigation": "Atomic conditional ownership update\nObject-level ownership checks\nRecipient validation with uniform error",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 140,
+                  "score": ""
+                },
+                {
+                  "id": "dbe476fd-9cf9-472e-bc3a-627ac1b9f5b7",
+                  "title": "New STRIDE threat",
+                  "status": "Open",
+                  "severity": "Low",
+                  "type": "Information disclosure",
+                  "description": "Error text reveals ownership.",
+                  "mitigation": "Uniform, non-verbose error handling",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 141,
+                  "score": ""
+                },
+                {
+                  "id": "ccfadc84-a56d-4d79-9da0-0186d1ba1354",
+                  "title": "New STRIDE threat",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Denial of service",
+                  "description": "Lock contention from rapid transfers.",
+                  "mitigation": "Atomic conditional ownership update\nRate limiting of sensitive endpoints",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 142,
+                  "score": ""
+                }
+              ],
               "trustBoundaryIds": [
                 "fff56487-a3e3-4a04-ae6a-d0d46e12b261",
                 "0ec909da-fe05-4809-a631-6b3370515933"
-              ]
+              ],
+              "threatFrequency": {
+                "tampering": 1,
+                "informationDisclosure": 1,
+                "denialOfService": 1
+              }
             },
             "labels": [
               "ownership_update"
@@ -2676,7 +3350,8 @@
             "shape": "flow",
             "attrs": {
               "line": {
-                "stroke": "#333333",
+                "stroke": "red",
+                "strokeWidth": 2.5,
                 "targetMarker": {
                   "name": "block"
                 },
@@ -2697,16 +3372,61 @@
               "outOfScope": false,
               "isTrustBoundary": false,
               "reasonOutOfScope": "",
-              "hasOpenThreats": false,
+              "hasOpenThreats": true,
               "isBidirectional": true,
               "isEncrypted": false,
               "isPublicNetwork": false,
               "protocol": "SQL (local)",
-              "threats": [],
+              "threats": [
+                {
+                  "id": "9ec3dd52-2c60-4bc9-83ce-d7a2a6fcfeab",
+                  "title": "New STRIDE threat",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Tampering",
+                  "description": "Stale ownership read (check-then-update race).",
+                  "mitigation": "Atomic conditional ownership update",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 137,
+                  "score": ""
+                },
+                {
+                  "id": "7619c5d0-bd3f-43b2-a6ef-de8885f72bff",
+                  "title": "New STRIDE threat",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Information disclosure",
+                  "description": "Lookup reveals tickets owned by others.",
+                  "mitigation": "Object-level ownership checks",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 138,
+                  "score": ""
+                },
+                {
+                  "id": "db71c2d5-8005-49c7-b7e0-c08a8de28a64",
+                  "title": "New STRIDE threat",
+                  "status": "Open",
+                  "severity": "Low",
+                  "type": "Denial of service",
+                  "description": "Repeated lookups.",
+                  "mitigation": "Rate limiting of sensitive endpoints",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 139,
+                  "score": ""
+                }
+              ],
               "trustBoundaryIds": [
                 "fff56487-a3e3-4a04-ae6a-d0d46e12b261",
                 "0ec909da-fe05-4809-a631-6b3370515933"
-              ]
+              ],
+              "threatFrequency": {
+                "tampering": 1,
+                "informationDisclosure": 1,
+                "denialOfService": 1
+              }
             },
             "labels": [
               "ownership_query"
@@ -2731,7 +3451,8 @@
             "shape": "flow",
             "attrs": {
               "line": {
-                "stroke": "#333333",
+                "stroke": "red",
+                "strokeWidth": 2.5,
                 "targetMarker": {
                   "name": "block"
                 },
@@ -2752,16 +3473,61 @@
               "outOfScope": false,
               "isTrustBoundary": false,
               "reasonOutOfScope": "",
-              "hasOpenThreats": false,
+              "hasOpenThreats": true,
               "isBidirectional": true,
               "isEncrypted": false,
               "isPublicNetwork": false,
               "protocol": "SQL (local)",
-              "threats": [],
+              "threats": [
+                {
+                  "id": "efa5123e-d340-4eb5-b0a1-d7cd6e47264c",
+                  "title": "New STRIDE threat",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Tampering",
+                  "description": "SQL injection through the recipient field.",
+                  "mitigation": "Parameterised queries via ORM\nStrict schema validation of all input",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 143,
+                  "score": ""
+                },
+                {
+                  "id": "9ee956c3-7c7a-4968-8276-7b04642c62e3",
+                  "title": "New STRIDE threat",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Information disclosure",
+                  "description": "Lookup returns hash, role or email beyond what is needed; account enumeration.",
+                  "mitigation": "Recipient validation with uniform error\nExplicit response serialisation",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 144,
+                  "score": ""
+                },
+                {
+                  "id": "1a093de1-d9e3-4854-98ef-e4d53b65771c",
+                  "title": "New STRIDE threat",
+                  "status": "Open",
+                  "severity": "Low",
+                  "type": "Denial of service",
+                  "description": "Lookup flood.",
+                  "mitigation": "Rate limiting of sensitive endpoints",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 145,
+                  "score": ""
+                }
+              ],
               "trustBoundaryIds": [
                 "fff56487-a3e3-4a04-ae6a-d0d46e12b261",
                 "0ec909da-fe05-4809-a631-6b3370515933"
-              ]
+              ],
+              "threatFrequency": {
+                "tampering": 1,
+                "informationDisclosure": 1,
+                "denialOfService": 1
+              }
             },
             "labels": [
               "recipient_query"
@@ -2786,7 +3552,8 @@
             "shape": "flow",
             "attrs": {
               "line": {
-                "stroke": "#333333",
+                "stroke": "red",
+                "strokeWidth": 2.5,
                 "targetMarker": {
                   "name": "block"
                 },
@@ -2807,16 +3574,61 @@
               "outOfScope": false,
               "isTrustBoundary": false,
               "reasonOutOfScope": "",
-              "hasOpenThreats": false,
+              "hasOpenThreats": true,
               "isBidirectional": true,
               "isEncrypted": false,
               "isPublicNetwork": false,
               "protocol": "SQL (local)",
-              "threats": [],
+              "threats": [
+                {
+                  "id": "041a2717-a2c7-4aa9-99e3-719645de3f8d",
+                  "title": "New STRIDE threat",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Tampering",
+                  "description": "Expired or logged-out token still accepted for a transfer.",
+                  "mitigation": "Opaque random session tokens, stored hashed, with expiry\nBearer-token authentication decorator",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 113,
+                  "score": ""
+                },
+                {
+                  "id": "1aa4a3eb-d07d-4da1-a6a3-ba017182dc9b",
+                  "title": "New STRIDE threat",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Information disclosure",
+                  "description": "Lookup returns more session data than user id and role.",
+                  "mitigation": "Bearer-token authentication decorator",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 114,
+                  "score": ""
+                },
+                {
+                  "id": "65c71c9d-d5d3-4122-aa6e-d872d61bdcf4",
+                  "title": "New STRIDE threat",
+                  "status": "Open",
+                  "severity": "Low",
+                  "type": "Denial of service",
+                  "description": "Per-request lookup load.",
+                  "mitigation": "Rate limiting of sensitive endpoints\nDatabase integrity constraints",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 115,
+                  "score": ""
+                }
+              ],
               "trustBoundaryIds": [
                 "fff56487-a3e3-4a04-ae6a-d0d46e12b261",
                 "0ec909da-fe05-4809-a631-6b3370515933"
-              ]
+              ],
+              "threatFrequency": {
+                "tampering": 1,
+                "informationDisclosure": 1,
+                "denialOfService": 1
+              }
             },
             "labels": [
               "transfer_token_check"
@@ -2841,7 +3653,8 @@
             "shape": "flow",
             "attrs": {
               "line": {
-                "stroke": "#333333",
+                "stroke": "red",
+                "strokeWidth": 2.5,
                 "targetMarker": {
                   "name": "block"
                 },
@@ -2862,16 +3675,61 @@
               "outOfScope": false,
               "isTrustBoundary": false,
               "reasonOutOfScope": "",
-              "hasOpenThreats": false,
+              "hasOpenThreats": true,
               "isBidirectional": true,
               "isEncrypted": false,
               "isPublicNetwork": false,
               "protocol": "SQL (local)",
-              "threats": [],
+              "threats": [
+                {
+                  "id": "8e32e124-e7dc-4158-bc2f-df948c22898f",
+                  "title": "New STRIDE threat",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Tampering",
+                  "description": "Expired or logged-out token still accepted for a purchase.",
+                  "mitigation": "Opaque random session tokens, stored hashed, with expiry\nBearer-token authentication decorator",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 110,
+                  "score": ""
+                },
+                {
+                  "id": "cab96877-9d8b-4b09-b312-cc5419191f6a",
+                  "title": "New STRIDE threat",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Information disclosure",
+                  "description": "Lookup returns more session data than user id and role.",
+                  "mitigation": "Bearer-token authentication decorator",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 111,
+                  "score": ""
+                },
+                {
+                  "id": "209b0062-d8cb-4884-aad2-b042135f937c",
+                  "title": "New STRIDE threat",
+                  "status": "Open",
+                  "severity": "Low",
+                  "type": "Denial of service",
+                  "description": "Per-request lookup load.",
+                  "mitigation": "Rate limiting of sensitive endpoints\nDatabase integrity constraints",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 112,
+                  "score": ""
+                }
+              ],
               "trustBoundaryIds": [
                 "fff56487-a3e3-4a04-ae6a-d0d46e12b261",
                 "0ec909da-fe05-4809-a631-6b3370515933"
-              ]
+              ],
+              "threatFrequency": {
+                "tampering": 1,
+                "informationDisclosure": 1,
+                "denialOfService": 1
+              }
             },
             "labels": [
               "purchase_token_check"
@@ -2896,7 +3754,8 @@
             "shape": "flow",
             "attrs": {
               "line": {
-                "stroke": "#333333",
+                "stroke": "red",
+                "strokeWidth": 2.5,
                 "targetMarker": {
                   "name": "block"
                 },
@@ -2917,16 +3776,61 @@
               "outOfScope": false,
               "isTrustBoundary": false,
               "reasonOutOfScope": "",
-              "hasOpenThreats": false,
+              "hasOpenThreats": true,
               "isBidirectional": true,
               "isEncrypted": false,
               "isPublicNetwork": false,
               "protocol": "SQL (local)",
-              "threats": [],
+              "threats": [
+                {
+                  "id": "b9a5ad99-5702-46e6-b5fb-d5b2911198fd",
+                  "title": "New STRIDE threat",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Tampering",
+                  "description": "Injection through the username to bypass login.",
+                  "mitigation": "Parameterised queries via ORM\nStrict schema validation of all input",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 95,
+                  "score": ""
+                },
+                {
+                  "id": "9b46ac7d-1f19-459b-961c-c9f9561ee92c",
+                  "title": "New STRIDE threat",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Information disclosure",
+                  "description": "Query returns more than needed (hash, email) or is logged.",
+                  "mitigation": "Explicit response serialisation\nSecurity audit logging and transfer history\nSalted password hashing",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 96,
+                  "score": ""
+                },
+                {
+                  "id": "3175ebae-4d69-4594-a346-f193aaa47c9d",
+                  "title": "New STRIDE threat",
+                  "status": "Open",
+                  "severity": "Low",
+                  "type": "Denial of service",
+                  "description": "Expensive lookups under login flood.",
+                  "mitigation": "Rate limiting of sensitive endpoints\nDatabase integrity constraints",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 97,
+                  "score": ""
+                }
+              ],
               "trustBoundaryIds": [
                 "fff56487-a3e3-4a04-ae6a-d0d46e12b261",
                 "0ec909da-fe05-4809-a631-6b3370515933"
-              ]
+              ],
+              "threatFrequency": {
+                "tampering": 1,
+                "informationDisclosure": 1,
+                "denialOfService": 1
+              }
             },
             "labels": [
               "credential_query"
@@ -2942,8 +3846,8 @@
             },
             "vertices": [
               {
-                "x": 1010,
-                "y": 70
+                "x": 920,
+                "y": 0
               }
             ]
           },
@@ -2951,7 +3855,8 @@
             "shape": "flow",
             "attrs": {
               "line": {
-                "stroke": "#333333",
+                "stroke": "red",
+                "strokeWidth": 2.5,
                 "targetMarker": {
                   "name": "block"
                 },
@@ -2972,16 +3877,61 @@
               "outOfScope": false,
               "isTrustBoundary": false,
               "reasonOutOfScope": "",
-              "hasOpenThreats": false,
+              "hasOpenThreats": true,
               "isBidirectional": false,
               "isEncrypted": false,
               "isPublicNetwork": false,
               "protocol": "SQL (local)",
-              "threats": [],
+              "threats": [
+                {
+                  "id": "11327dfe-08f9-4f32-a5a3-dae85c2b5fca",
+                  "title": "New STRIDE threat",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Tampering",
+                  "description": "Client-supplied role written; duplicate username or email created in a race.",
+                  "mitigation": "Organizer provisioning outside the API\nDatabase integrity constraints\nStrict schema validation of all input",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 98,
+                  "score": ""
+                },
+                {
+                  "id": "a0cd81a5-c249-4eb9-afc2-df4b3e657e41",
+                  "title": "New STRIDE threat",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Information disclosure",
+                  "description": "Hash and email readable at rest.",
+                  "mitigation": "Salted password hashing\nDatabase connection and file hardening",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 99,
+                  "score": ""
+                },
+                {
+                  "id": "ca7a49f5-80ed-4560-beb6-f67045509938",
+                  "title": "New STRIDE threat",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Denial of service",
+                  "description": "Mass inserts fill the database.",
+                  "mitigation": "Rate limiting of sensitive endpoints\nRequest-size and input-length limits",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 100,
+                  "score": ""
+                }
+              ],
               "trustBoundaryIds": [
                 "fff56487-a3e3-4a04-ae6a-d0d46e12b261",
                 "0ec909da-fe05-4809-a631-6b3370515933"
-              ]
+              ],
+              "threatFrequency": {
+                "tampering": 1,
+                "informationDisclosure": 1,
+                "denialOfService": 1
+              }
             },
             "labels": [
               "new_account_record"
@@ -3006,7 +3956,8 @@
             "shape": "flow",
             "attrs": {
               "line": {
-                "stroke": "#333333",
+                "stroke": "red",
+                "strokeWidth": 2.5,
                 "targetMarker": {
                   "name": "block"
                 },
@@ -3027,16 +3978,61 @@
               "outOfScope": false,
               "isTrustBoundary": false,
               "reasonOutOfScope": "",
-              "hasOpenThreats": false,
+              "hasOpenThreats": true,
               "isBidirectional": false,
               "isEncrypted": false,
               "isPublicNetwork": false,
               "protocol": "SQL (local)",
-              "threats": [],
+              "threats": [
+                {
+                  "id": "a1e6e262-072b-4c55-a238-51bbc1c4697f",
+                  "title": "New STRIDE threat",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Tampering",
+                  "description": "Deleting another user's session by guessing a token.",
+                  "mitigation": "Opaque random session tokens, stored hashed, with expiry\nBearer-token authentication decorator",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 104,
+                  "score": ""
+                },
+                {
+                  "id": "510bae7a-4f19-4e43-9cb8-17daa7dcb8a3",
+                  "title": "New STRIDE threat",
+                  "status": "Open",
+                  "severity": "Low",
+                  "type": "Information disclosure",
+                  "description": "Token appears in logs.",
+                  "mitigation": "Security audit logging and transfer history",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 105,
+                  "score": ""
+                },
+                {
+                  "id": "b50c0f73-c780-4c67-b2ad-a247f1dfe5a0",
+                  "title": "New STRIDE threat",
+                  "status": "Open",
+                  "severity": "Low",
+                  "type": "Denial of service",
+                  "description": "Mass deletes.",
+                  "mitigation": "Rate limiting of sensitive endpoints",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 106,
+                  "score": ""
+                }
+              ],
               "trustBoundaryIds": [
                 "fff56487-a3e3-4a04-ae6a-d0d46e12b261",
                 "0ec909da-fe05-4809-a631-6b3370515933"
-              ]
+              ],
+              "threatFrequency": {
+                "tampering": 1,
+                "informationDisclosure": 1,
+                "denialOfService": 1
+              }
             },
             "labels": [
               "token_removal"
@@ -3055,7 +4051,8 @@
             "shape": "flow",
             "attrs": {
               "line": {
-                "stroke": "#333333",
+                "stroke": "red",
+                "strokeWidth": 2.5,
                 "targetMarker": {
                   "name": "block"
                 },
@@ -3076,16 +4073,61 @@
               "outOfScope": false,
               "isTrustBoundary": false,
               "reasonOutOfScope": "",
-              "hasOpenThreats": false,
+              "hasOpenThreats": true,
               "isBidirectional": false,
               "isEncrypted": false,
               "isPublicNetwork": false,
               "protocol": "SQL (local)",
-              "threats": [],
+              "threats": [
+                {
+                  "id": "d0de2e89-51db-43e4-83b8-b5ddb51f059c",
+                  "title": "New STRIDE threat",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Tampering",
+                  "description": "Predictable or reused token; session fixation.",
+                  "mitigation": "Opaque random session tokens, stored hashed, with expiry",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 101,
+                  "score": ""
+                },
+                {
+                  "id": "664c9ff8-560a-4982-bfb4-88e1da0e8530",
+                  "title": "New STRIDE threat",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Information disclosure",
+                  "description": "Raw token stored or logged.",
+                  "mitigation": "Opaque random session tokens, stored hashed, with expiry\nSecurity audit logging and transfer history",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 102,
+                  "score": ""
+                },
+                {
+                  "id": "f7a0d582-aa9d-40c1-9835-219c1fce24bd",
+                  "title": "New STRIDE threat",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Denial of service",
+                  "description": "Unlimited sessions per user grow the table.",
+                  "mitigation": "Opaque random session tokens, stored hashed, with expiry\nRate limiting of sensitive endpoints",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 103,
+                  "score": ""
+                }
+              ],
               "trustBoundaryIds": [
                 "fff56487-a3e3-4a04-ae6a-d0d46e12b261",
                 "0ec909da-fe05-4809-a631-6b3370515933"
-              ]
+              ],
+              "threatFrequency": {
+                "tampering": 1,
+                "informationDisclosure": 1,
+                "denialOfService": 1
+              }
             },
             "labels": [
               "session_record"
@@ -3104,7 +4146,8 @@
             "shape": "flow",
             "attrs": {
               "line": {
-                "stroke": "#333333",
+                "stroke": "red",
+                "strokeWidth": 2.5,
                 "targetMarker": {
                   "name": "block"
                 },
@@ -3125,16 +4168,61 @@
               "outOfScope": false,
               "isTrustBoundary": false,
               "reasonOutOfScope": "",
-              "hasOpenThreats": false,
+              "hasOpenThreats": true,
               "isBidirectional": true,
               "isEncrypted": false,
               "isPublicNetwork": false,
               "protocol": "SQL (local)",
-              "threats": [],
+              "threats": [
+                {
+                  "id": "19126917-4afb-45d9-a065-23cbb77b11a9",
+                  "title": "New STRIDE threat",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Tampering",
+                  "description": "Forged, replayed or expired session accepted for event operations.",
+                  "mitigation": "Opaque random session tokens, stored hashed, with expiry\nBearer-token authentication decorator",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 107,
+                  "score": ""
+                },
+                {
+                  "id": "1812d244-7e62-4840-9217-d1e27b514d2a",
+                  "title": "New STRIDE threat",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Information disclosure",
+                  "description": "Lookup returns more session data than user id and role.",
+                  "mitigation": "Bearer-token authentication decorator",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 108,
+                  "score": ""
+                },
+                {
+                  "id": "afb6de4e-b6b5-4b05-9826-fe7691943348",
+                  "title": "New STRIDE threat",
+                  "status": "Open",
+                  "severity": "Low",
+                  "type": "Denial of service",
+                  "description": "Per-request lookup load; unindexed token column.",
+                  "mitigation": "Rate limiting of sensitive endpoints\nDatabase integrity constraints",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 109,
+                  "score": ""
+                }
+              ],
               "trustBoundaryIds": [
                 "fff56487-a3e3-4a04-ae6a-d0d46e12b261",
                 "0ec909da-fe05-4809-a631-6b3370515933"
-              ]
+              ],
+              "threatFrequency": {
+                "tampering": 1,
+                "informationDisclosure": 1,
+                "denialOfService": 1
+              }
             },
             "labels": [
               "event_token_check"
@@ -3153,7 +4241,8 @@
             "shape": "flow",
             "attrs": {
               "line": {
-                "stroke": "#333333",
+                "stroke": "red",
+                "strokeWidth": 2.5,
                 "targetMarker": {
                   "name": "block"
                 },
@@ -3174,16 +4263,61 @@
               "outOfScope": false,
               "isTrustBoundary": false,
               "reasonOutOfScope": "",
-              "hasOpenThreats": false,
+              "hasOpenThreats": true,
               "isBidirectional": false,
               "isEncrypted": false,
               "isPublicNetwork": false,
               "protocol": "SQL (local)",
-              "threats": [],
+              "threats": [
+                {
+                  "id": "a368a7d1-eae5-49b2-bd81-536e3e3603b0",
+                  "title": "New STRIDE threat",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Tampering",
+                  "description": "seats_left decremented below zero or oversold.",
+                  "mitigation": "Atomic seat decrement in one transaction\nDatabase integrity constraints",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 128,
+                  "score": ""
+                },
+                {
+                  "id": "1df129a9-7a1d-4035-a298-c1ae6c10c7c8",
+                  "title": "New STRIDE threat",
+                  "status": "Open",
+                  "severity": "Low",
+                  "type": "Information disclosure",
+                  "description": "Error text discloses seat counts or SQL.",
+                  "mitigation": "Uniform, non-verbose error handling",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 129,
+                  "score": ""
+                },
+                {
+                  "id": "0e6c38e1-71f5-4070-b578-caeefa7ccbe5",
+                  "title": "New STRIDE threat",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Denial of service",
+                  "description": "Flood draining seats.",
+                  "mitigation": "Rate limiting of sensitive endpoints",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 130,
+                  "score": ""
+                }
+              ],
               "trustBoundaryIds": [
                 "fff56487-a3e3-4a04-ae6a-d0d46e12b261",
                 "0ec909da-fe05-4809-a631-6b3370515933"
-              ]
+              ],
+              "threatFrequency": {
+                "tampering": 1,
+                "informationDisclosure": 1,
+                "denialOfService": 1
+              }
             },
             "labels": [
               "inventory_update"
@@ -3201,6 +4335,10 @@
               {
                 "x": 780,
                 "y": 220
+              },
+              {
+                "x": 1210,
+                "y": -50
               }
             ]
           },
@@ -3208,7 +4346,8 @@
             "shape": "flow",
             "attrs": {
               "line": {
-                "stroke": "#333333",
+                "stroke": "red",
+                "strokeWidth": 2.5,
                 "targetMarker": {
                   "name": "block"
                 },
@@ -3229,15 +4368,60 @@
               "outOfScope": false,
               "isTrustBoundary": false,
               "reasonOutOfScope": "",
-              "hasOpenThreats": false,
+              "hasOpenThreats": true,
               "isBidirectional": true,
               "isEncrypted": true,
               "isPublicNetwork": false,
               "protocol": "HTTPS",
-              "threats": [],
+              "threats": [
+                {
+                  "id": "41413e88-c669-4a9b-b2f5-f47f754bf90d",
+                  "title": "New STRIDE threat",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Tampering",
+                  "description": "Ticket id changed to another user's ticket (IDOR).",
+                  "mitigation": "Object-level ownership checks\nStrict schema validation of all input",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 89,
+                  "score": ""
+                },
+                {
+                  "id": "c58d2020-5b22-431e-b9c9-f50b38a4ccb7",
+                  "title": "New STRIDE threat",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Information disclosure",
+                  "description": "Another user's ticket disclosed; 403 vs 404 reveals which ids exist.",
+                  "mitigation": "Object-level ownership checks\nUniform, non-verbose error handling",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 90,
+                  "score": ""
+                },
+                {
+                  "id": "148e0182-e08f-4d06-ab7d-ca3a363770de",
+                  "title": "New STRIDE threat",
+                  "status": "Open",
+                  "severity": "Low",
+                  "type": "Denial of service",
+                  "description": "Sequential id scanning.",
+                  "mitigation": "Rate limiting of sensitive endpoints",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 91,
+                  "score": ""
+                }
+              ],
               "trustBoundaryIds": [
                 "fff56487-a3e3-4a04-ae6a-d0d46e12b261"
-              ]
+              ],
+              "threatFrequency": {
+                "tampering": 1,
+                "informationDisclosure": 1,
+                "denialOfService": 1
+              }
             },
             "labels": [
               "single_ticket_request"
@@ -3262,7 +4446,8 @@
             "shape": "flow",
             "attrs": {
               "line": {
-                "stroke": "#333333",
+                "stroke": "red",
+                "strokeWidth": 2.5,
                 "targetMarker": {
                   "name": "block"
                 },
@@ -3283,15 +4468,60 @@
               "outOfScope": false,
               "isTrustBoundary": false,
               "reasonOutOfScope": "",
-              "hasOpenThreats": false,
+              "hasOpenThreats": true,
               "isBidirectional": true,
               "isEncrypted": true,
               "isPublicNetwork": false,
               "protocol": "HTTPS",
-              "threats": [],
+              "threats": [
+                {
+                  "id": "0caa7084-ea34-49e9-825b-5e07325284f7",
+                  "title": "New STRIDE threat",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Tampering",
+                  "description": "Event id manipulated to reach another organizer's draft event.",
+                  "mitigation": "Strict schema validation of all input\nObject-level ownership checks",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 74,
+                  "score": ""
+                },
+                {
+                  "id": "96d06fe0-b50b-4139-8954-7d7ef8e9b702",
+                  "title": "New STRIDE threat",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Information disclosure",
+                  "description": "Draft event details exposed to another organizer.",
+                  "mitigation": "Published-only visibility filter\nObject-level ownership checks",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 75,
+                  "score": ""
+                },
+                {
+                  "id": "1f01684c-794e-4e06-80a2-f862a4e2037d",
+                  "title": "New STRIDE threat",
+                  "status": "Open",
+                  "severity": "Low",
+                  "type": "Denial of service",
+                  "description": "Event id enumeration.",
+                  "mitigation": "Rate limiting of sensitive endpoints",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 76,
+                  "score": ""
+                }
+              ],
               "trustBoundaryIds": [
                 "fff56487-a3e3-4a04-ae6a-d0d46e12b261"
-              ]
+              ],
+              "threatFrequency": {
+                "tampering": 1,
+                "informationDisclosure": 1,
+                "denialOfService": 1
+              }
             },
             "labels": [
               "organizer_event_view_request"
@@ -3307,8 +4537,208 @@
             },
             "vertices": [
               {
-                "x": 190,
-                "y": -380
+                "x": 250,
+                "y": -450
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": "block"
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "attendee_login_request",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "isBidirectional": true,
+              "isEncrypted": true,
+              "isPublicNetwork": false,
+              "protocol": "HTTPS",
+              "threats": [
+                {
+                  "id": "e407f166-5223-4f03-ab8e-8385f67be937",
+                  "title": "New STRIDE threat",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Tampering",
+                  "description": "Credentials or the returned token altered in transit.",
+                  "mitigation": "HTTPS enforcement and security headers\nStrict schema validation of all input",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 53,
+                  "score": ""
+                },
+                {
+                  "id": "0839dfd9-8f4a-462c-8e70-f5b08f4d884d",
+                  "title": "New STRIDE threat",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Information disclosure",
+                  "description": "Credentials or token sniffed; response differences reveal whether a username exists.",
+                  "mitigation": "HTTPS enforcement and security headers\nLogin throttling and uniform failure message",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 54,
+                  "score": ""
+                },
+                {
+                  "id": "3575fdfd-649e-4541-a9fd-110aeb877ea3",
+                  "title": "New STRIDE threat",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Denial of service",
+                  "description": "Brute force and flooding; each attempt costs a password hash.",
+                  "mitigation": "Brute force and flooding; each attempt costs a password hash\nRate limiting of sensitive endpoints",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 55,
+                  "score": ""
+                }
+              ],
+              "trustBoundaryIds": [
+                "fff56487-a3e3-4a04-ae6a-d0d46e12b261"
+              ],
+              "threatFrequency": {
+                "tampering": 1,
+                "informationDisclosure": 2,
+                "denialOfService": 1
+              }
+            },
+            "labels": [
+              "attendee_login_request"
+            ],
+            "id": "c526dbd4-f61a-49ce-a16c-a0325b39b241",
+            "source": {
+              "cell": "4b4847cd-1377-459c-bb47-e4fa0145b132",
+              "port": "43c2a95d-b17c-4a3d-b6aa-cea342276820"
+            },
+            "target": {
+              "cell": "4c6bbea4-a376-4e3a-b93b-be592cef0a4e",
+              "port": "d68b6684-98b4-4079-bd27-6a6477273b6b"
+            },
+            "vertices": [
+              {
+                "x": 320,
+                "y": 30
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": "block"
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "event_search_request",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "isBidirectional": true,
+              "isEncrypted": true,
+              "isPublicNetwork": false,
+              "protocol": "HTTPS",
+              "threats": [
+                {
+                  "id": "6675500e-99ef-4c36-b5aa-a7579271dc40",
+                  "title": "New STRIDE threat",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Tampering",
+                  "description": "Search text crafted for SQL injection or LIKE wildcard abuse.",
+                  "mitigation": "Parameterised queries via ORM\nStrict schema validation of all input",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 77,
+                  "score": ""
+                },
+                {
+                  "id": "cef077e6-2de4-4c89-87ec-80cc29fb1fd0",
+                  "title": "New STRIDE threat",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Information disclosure",
+                  "description": "Unpublished or past events included in results.",
+                  "mitigation": "Published-only visibility filter",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 78,
+                  "score": ""
+                },
+                {
+                  "id": "87721abb-f44c-4c58-9a65-e70985ddc367",
+                  "title": "New STRIDE threat",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Denial of service",
+                  "description": "Very long or wildcard-heavy searches; request floods.",
+                  "mitigation": "Request-size and input-length limits\nRate limiting of sensitive endpoints",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 79,
+                  "score": ""
+                }
+              ],
+              "trustBoundaryIds": [
+                "fff56487-a3e3-4a04-ae6a-d0d46e12b261"
+              ],
+              "threatFrequency": {
+                "tampering": 2,
+                "informationDisclosure": 1,
+                "denialOfService": 1
+              }
+            },
+            "labels": [
+              "event_search_request"
+            ],
+            "id": "fe3a5b80-d42b-43da-aee6-b8fade562870",
+            "source": {
+              "cell": "4b4847cd-1377-459c-bb47-e4fa0145b132",
+              "port": "43c2a95d-b17c-4a3d-b6aa-cea342276820"
+            },
+            "target": {
+              "cell": "c93d0bd8-8f45-48cd-aa56-cc91285a5eb3",
+              "port": "d68b6684-98b4-4079-bd27-6a6477273b6b"
+            },
+            "vertices": [
+              {
+                "x": 300,
+                "y": -140
               }
             ]
           },
@@ -3499,8 +4929,8 @@
           },
           {
             "position": {
-              "x": 1350,
-              "y": 290
+              "x": 1330,
+              "y": 430
             },
             "size": {
               "width": 120,
@@ -3865,20 +5295,14 @@
                 "informationDisclosure": 1,
                 "denialOfService": 1
               }
-            },
-            "tools": {
-              "items": [
-                "boundary",
-                "button-remove"
-              ],
-              "name": null
             }
           },
           {
             "shape": "flow",
             "attrs": {
               "line": {
-                "stroke": "#333333",
+                "stroke": "red",
+                "strokeWidth": 2.5,
                 "targetMarker": {
                   "name": "block"
                 },
@@ -3899,15 +5323,60 @@
               "outOfScope": false,
               "isTrustBoundary": false,
               "reasonOutOfScope": "",
-              "hasOpenThreats": false,
+              "hasOpenThreats": true,
               "isBidirectional": true,
               "isEncrypted": true,
               "isPublicNetwork": false,
               "protocol": "HTTPS",
-              "threats": [],
+              "threats": [
+                {
+                  "id": "d1e3e96d-0835-4301-8c1f-35fc195812b3",
+                  "title": "New STRIDE threat",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Tampering",
+                  "description": "Body altered in transit or carrying extra fields (e.g. role) to create a privileged account.",
+                  "mitigation": "HTTPS enforcement and security headers\nOrganizer provisioning outside the API\nStrict schema validation of all input",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 50,
+                  "score": ""
+                },
+                {
+                  "id": "d8420133-359e-489a-bf42-a42c25a2ac7f",
+                  "title": "New STRIDE threat",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Information disclosure",
+                  "description": "Password and email read in transit",
+                  "mitigation": "HTTPS enforcement and security headers",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 51,
+                  "score": ""
+                },
+                {
+                  "id": "1deed1ca-b2a1-43f2-8cbd-28d6354c4f6d",
+                  "title": "New STRIDE threat",
+                  "status": "Open",
+                  "severity": "Low",
+                  "type": "Denial of service",
+                  "description": "Mass fake registrations flood User_Store.",
+                  "mitigation": "Rate limiting of sensitive endpoints\nRequest-size and input-length limits",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 52,
+                  "score": ""
+                }
+              ],
               "trustBoundaryIds": [
                 "fff56487-a3e3-4a04-ae6a-d0d46e12b261"
-              ]
+              ],
+              "threatFrequency": {
+                "tampering": 1,
+                "informationDisclosure": 1,
+                "denialOfService": 1
+              }
             },
             "labels": [
               "attendee_registration_request"
@@ -3927,6 +5396,6 @@
     ],
     "diagramTop": 1,
     "reviewer": "",
-    "threatTop": 49
+    "threatTop": 145
   }
 }
