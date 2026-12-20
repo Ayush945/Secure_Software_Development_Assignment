@@ -25,8 +25,8 @@ skinparam actor {
 }
 
 ' Legitimate Users
-actor "Attendees" as tm_Actor_Attendees
-actor "Organizers" as tm_Actor_Organizers
+actor "Attendees" as tm_Actor_Attendee
+actor "Organizers" as tm_Actor_Organizer
 
 
 
