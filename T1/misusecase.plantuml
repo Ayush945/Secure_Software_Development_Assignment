@@ -1,0 +1,99 @@
+@startuml
+
+left to right direction
+skinparam nodesep 12
+skinparam ranksep 40
+skinparam shadowing false
+hide stereotype
+
+
+
+'Define appearance for misuse, mitigation, and regular use
+skinparam usecase {
+  BackgroundColor<<regularUse>> #DAE8FC
+  BorderColor<<regularUse>>     #6C8EBF
+  BackgroundColor<<misuse>>     #F8CECC
+  BorderColor<<misuse>>         #B85450
+  BackgroundColor<<mitigation>> #D5E8D4
+  BorderColor<<mitigation>>     #82B366
+}
+
+
+skinparam actor {
+  BackgroundColor<<misuser>> #F8CECC
+  BorderColor<<misuser>>     #B85450
+}
+
+' Legitimate Users
+actor "Attendees" as tm_Actor_Attendees
+actor "Organizers" as tm_Actor_Organizers
+
+
+
+' Misusers (attackers)
+actor "Malicious attendee" as MaliciousAttendee <<misuser>>
+actor "Malicious organizer" as MaliciousOrganizer <<misuse>>
+actor "External attacker" as ExternalAttacker <<misuser>>
+
+
+
+rectangle "Event Ticketing System"{
+
+    ' Legitimate use cases 
+  usecase "Register account"        as tm_Flow_attendee_registration_request <<regularUse>>
+  usecase "Log in (attendee)"       as tm_Flow_attendee_login_request        <<regularUse>>
+  usecase "Log out (attendee)"      as tm_Flow_attendee_logout_request       <<regularUse>>
+  usecase "Search events"           as tm_Flow_event_search_request          <<regularUse>>
+  usecase "View event"              as tm_Flow_attendee_event_view_request   <<regularUse>>
+  usecase "Purchase ticket"         as tm_Flow_purchase_request              <<regularUse>>
+  usecase "List my tickets"         as tm_Flow_ticket_list_request           <<regularUse>>
+  usecase "View my ticket"          as tm_Flow_single_ticket_request         <<regularUse>>
+  usecase "Transfer ticket"         as tm_Flow_transfer_request              <<regularUse>>
+  usecase "Log in (organizer)"      as tm_Flow_organizer_login_request       <<regularUse>>
+  usecase "Log out (organizer)"     as tm_Flow_organizer_logout_request      <<regularUse>>
+  usecase "Create event"            as tm_Flow_create_event_request          <<regularUse>>
+  usecase "Publish event"           as tm_Flow_publish_event_request         <<regularUse>>
+  usecase "Add promo code"          as tm_Flow_add_promo_code_request        <<regularUse>>
+  usecase "View own event"          as tm_Flow_organizer_event_view_request  <<regularUse>>
+
+    ' Misuse cases
+    usecase "Access another user's ticket"        as AccessOthersTicket   <<misuse>>
+  usecase "Transfer a ticket not owned"         as TransferNotOwned     <<misuse>>
+  usecase "Transfer one ticket twice (race)"    as DoubleTransfer       <<misuse>>
+  usecase "Enumerate registered users"          as EnumerateUsers       <<misuse>>
+  usecase "Register as organizer"               as SelfPromoteOrganizer <<misuse>>
+  usecase "Use organizer functions as attendee" as ActAsOrganizer       <<misuse>>
+  usecase "Change another organizer's event"    as ModifyOthersEvent    <<misuse>>
+  usecase "Read unpublished events"             as ReadHiddenEvents     <<misuse>>
+  usecase "Oversell the last seats (race)"      as OversellSeats        <<misuse>>
+  usecase "Tamper with price or promo code"     as TamperPrice          <<misuse>>
+  usecase "Hijack session or guess password"    as HijackSession        <<misuse>>
+  usecase "Flood the service"                   as FloodService         <<misuse>>
+  usecase "Deny a purchase or transfer"         as DenyAction           <<misuse>>
+
+  ' security use cases/mitigations
+  usecase "Authenticate bearer token"            as AuthenticateToken    <<mitigation>>
+  usecase "Verify ticket ownership"              as VerifyOwnership      <<mitigation>>
+  usecase "Update ownership atomically"          as AtomicOwnership      <<mitigation>>
+  usecase "Validate transfer recipient"          as ValidateRecipient    <<mitigation>>
+  usecase "Enforce role-based access"            as EnforceRoles         <<mitigation>>
+  usecase "Verify event organizer"               as VerifyEventOrganizer <<mitigation>>
+  usecase "Create organizers outside the API"    as ProvisionOrganizers  <<mitigation>>
+  usecase "Validate all input"                   as ValidateInput        <<mitigation>>
+  usecase "Show only published events"           as ShowPublishedOnly    <<mitigation>>
+  usecase "Decrement seats atomically"           as AtomicSeats          <<mitigation>>
+  usecase "Enforce database constraints"         as DbConstraints        <<mitigation>>
+  usecase "Calculate price on the server"        as ServerPrice          <<mitigation>>
+  usecase "Throttle login attempts"              as ThrottleLogin        <<mitigation>>
+  usecase "Issue expiring hashed session tokens" as SecureSessions       <<mitigation>>
+  usecase "Hash passwords"                       as HashPasswords        <<mitigation>>
+  usecase "Enforce HTTPS"                        as EnforceHttps         <<mitigation>>
+  usecase "Rate-limit requests"                  as RateLimit            <<mitigation>>
+  usecase "Return uniform error responses"       as UniformErrors        <<mitigation>>
+  usecase "Log security events"                  as AuditLog             <<mitigation>>
+
+}
+
+
+
+@enduml

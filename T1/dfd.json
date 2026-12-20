@@ -151,7 +151,7 @@
             },
             "attrs": {
               "text": {
-                "text": "Organizers"
+                "text": "Organizer"
               },
               "body": {
                 "stroke": "red",
@@ -247,7 +247,7 @@
             "id": "8625c712-9268-4dbe-ae09-d792373a2771",
             "data": {
               "type": "tm.Actor",
-              "name": "Organizers",
+              "name": "Organizer",
               "description": "Creates and publishes events and adds promo codes to events they created. Accounts are created outside the API.",
               "isTrustBoundary": false,
               "outOfScope": false,
@@ -262,7 +262,7 @@
                   "severity": "High",
                   "type": "Spoofing",
                   "description": "An attacker impersonates an organizer to publish events or attach promo codes (for example 100% off) to events.",
-                  "mitigation": "Salted password hashing,\nOpaque random session tokens, stored hashed, with expiry,\nBearer-token authentication decorator,\nLogin throttling and uniform failure message.",
+                  "mitigation": "Salted password hashing,\nOpaque random session tokens, stored hashed, with expiry,\nBearer-token authentication,\nLogin throttling and uniform failure message.",
                   "modelType": "STRIDE",
                   "new": false,
                   "number": 2,
@@ -275,7 +275,7 @@
                   "severity": "Low",
                   "type": "Repudiation",
                   "description": "An organizer denies having created or published an event or having added a promo code.",
-                  "mitigation": "Security audit logging and transfer history,\nBearer-token authentication decorator.",
+                  "mitigation": "Security audit logging and transfer history,\nBearer-token authentication.",
                   "modelType": "STRIDE",
                   "new": false,
                   "number": 3,
@@ -299,7 +299,7 @@
             },
             "attrs": {
               "text": {
-                "text": "Attendees"
+                "text": "Attendee"
               },
               "body": {
                 "stroke": "red",
@@ -395,7 +395,7 @@
             "id": "4b4847cd-1377-459c-bb47-e4fa0145b132",
             "data": {
               "type": "tm.Actor",
-              "name": "Attendees",
+              "name": "Attendee",
               "description": "Registers, logs in, browses and searches events (also covers unauthenticated visitors), buys tickets, views and transfers tickets they own.",
               "isTrustBoundary": false,
               "outOfScope": false,
@@ -410,16 +410,29 @@
                   "severity": "High",
                   "type": "Spoofing",
                   "description": "An attacker impersonates an attendee by credential stuffing or by stealing a bearer token, then views, buys or transfers that user's tickets.",
-                  "mitigation": "Salted password hashing,\nOpaque random session tokens, stored hashed, with expiry,\nBearer-token authentication decorator,\nLogin throttling and uniform failure message.\n",
+                  "mitigation": "Salted password hashing,\nOpaque random session tokens, stored hashed, with expiry,\nBearer-token authentication,\nLogin throttling and uniform failure message.\n",
                   "modelType": "STRIDE",
                   "new": false,
                   "number": 1,
+                  "score": ""
+                },
+                {
+                  "id": "6afd4de9-5fad-4195-aa63-76cc55f4af2f",
+                  "title": "New STRIDE threat",
+                  "status": "Open",
+                  "severity": "Low",
+                  "type": "Repudiation",
+                  "description": "An attendee denies having bought a ticket or having transferred it to another user.",
+                  "mitigation": "Security audit logging and transfer history\nBearer-token authentication\n",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 146,
                   "score": ""
                 }
               ],
               "threatFrequency": {
                 "spoofing": 1,
-                "repudiation": 0
+                "repudiation": 1
               }
             }
           },
@@ -755,7 +768,7 @@
                   "severity": "Medium",
                   "type": "Spoofing",
                   "description": "An unauthenticated caller, or one with a forged token, creates or publishes events or adds promo codes.",
-                  "mitigation": "Opaque random session tokens, stored hashed, with expiry,\nBearer-token authentication decorator.\n",
+                  "mitigation": "Opaque random session tokens, stored hashed, with expiry,\nBearer-token authentication.\n",
                   "modelType": "STRIDE",
                   "new": false,
                   "number": 10,
@@ -962,7 +975,7 @@
                   "severity": "High",
                   "type": "Spoofing",
                   "description": "An attacker uses a stolen or guessed token to transfer the victim's ticket to an account they control.",
-                  "mitigation": "Opaque random session tokens, stored hashed, with expiry\nBearer-token authentication decorator\n",
+                  "mitigation": "Opaque random session tokens, stored hashed, with expiry\nBearer-token authentication\n",
                   "modelType": "STRIDE",
                   "new": false,
                   "number": 22,
@@ -1169,7 +1182,7 @@
                   "severity": "Medium",
                   "type": "Spoofing",
                   "description": "A purchase is made with another user's token, creating a ticket in their name.",
-                  "mitigation": "Opaque random session tokens, stored hashed, with expiry\nBearer-token authentication decorator\n",
+                  "mitigation": "Opaque random session tokens, stored hashed, with expiry\nBearer-token authentication\n",
                   "modelType": "STRIDE",
                   "new": false,
                   "number": 16,
@@ -1376,7 +1389,7 @@
                   "severity": "Medium",
                   "type": "Spoofing",
                   "description": "A stolen token is used to view someone else's tickets.",
-                  "mitigation": "Opaque random session tokens, stored hashed, with expiry\nBearer-token authentication decorator\n",
+                  "mitigation": "Opaque random session tokens, stored hashed, with expiry\nBearer-token authentication\n",
                   "modelType": "STRIDE",
                   "new": false,
                   "number": 28,
@@ -1469,7 +1482,7 @@
             },
             "attrs": {
               "text": {
-                "text": "User_Store"
+                "text": "Users"
               },
               "topLine": {
                 "stroke": "red",
@@ -1570,7 +1583,7 @@
             "id": "af1213aa-3949-45e5-a997-77053a977542",
             "data": {
               "type": "tm.Store",
-              "name": "User_Store",
+              "name": "Users",
               "description": "Accounts: username, email, password hash, role",
               "outOfScope": false,
               "isTrustBoundary": false,
@@ -1782,7 +1795,7 @@
                   "severity": "Medium",
                   "type": "Tampering",
                   "description": "Headers or query altered to list another user's tickets.",
-                  "mitigation": "Bearer-token authentication decorator\nObject-level ownership checks",
+                  "mitigation": "Bearer-token authentication\nObject-level ownership checks",
                   "modelType": "STRIDE",
                   "new": false,
                   "number": 86,
@@ -2589,7 +2602,7 @@
                   "severity": "Low",
                   "type": "Tampering",
                   "description": "Forged logout to end another user's session (needs their token).",
-                  "mitigation": "Bearer-token authentication decorator",
+                  "mitigation": "Bearer-token authentication",
                   "modelType": "STRIDE",
                   "new": false,
                   "number": 59,
@@ -2878,7 +2891,7 @@
                   "severity": "Low",
                   "type": "Tampering",
                   "description": "Forged logout to end an organizer's session (needs their token).",
-                  "mitigation": "Bearer-token authentication decorator",
+                  "mitigation": "Bearer-token authentication",
                   "modelType": "STRIDE",
                   "new": false,
                   "number": 62,
@@ -3082,7 +3095,7 @@
                   "severity": "Medium",
                   "type": "Tampering",
                   "description": "Expired or logged-out token still accepted to view tickets.",
-                  "mitigation": "Opaque random session tokens, stored hashed, with expiry\nBearer-token authentication decorator",
+                  "mitigation": "Opaque random session tokens, stored hashed, with expiry\nBearer-token authentication",
                   "modelType": "STRIDE",
                   "new": false,
                   "number": 116,
@@ -3095,7 +3108,7 @@
                   "severity": "Medium",
                   "type": "Information disclosure",
                   "description": "Lookup returns more session data than user id and role.",
-                  "mitigation": "Bearer-token authentication decorator",
+                  "mitigation": "Bearer-token authentication",
                   "modelType": "STRIDE",
                   "new": false,
                   "number": 117,
@@ -3587,7 +3600,7 @@
                   "severity": "Medium",
                   "type": "Tampering",
                   "description": "Expired or logged-out token still accepted for a transfer.",
-                  "mitigation": "Opaque random session tokens, stored hashed, with expiry\nBearer-token authentication decorator",
+                  "mitigation": "Opaque random session tokens, stored hashed, with expiry\nBearer-token authentication",
                   "modelType": "STRIDE",
                   "new": false,
                   "number": 113,
@@ -3600,7 +3613,7 @@
                   "severity": "Medium",
                   "type": "Information disclosure",
                   "description": "Lookup returns more session data than user id and role.",
-                  "mitigation": "Bearer-token authentication decorator",
+                  "mitigation": "Bearer-token authentication",
                   "modelType": "STRIDE",
                   "new": false,
                   "number": 114,
@@ -3688,7 +3701,7 @@
                   "severity": "Medium",
                   "type": "Tampering",
                   "description": "Expired or logged-out token still accepted for a purchase.",
-                  "mitigation": "Opaque random session tokens, stored hashed, with expiry\nBearer-token authentication decorator",
+                  "mitigation": "Opaque random session tokens, stored hashed, with expiry\nBearer-token authentication",
                   "modelType": "STRIDE",
                   "new": false,
                   "number": 110,
@@ -3701,7 +3714,7 @@
                   "severity": "Medium",
                   "type": "Information disclosure",
                   "description": "Lookup returns more session data than user id and role.",
-                  "mitigation": "Bearer-token authentication decorator",
+                  "mitigation": "Bearer-token authentication",
                   "modelType": "STRIDE",
                   "new": false,
                   "number": 111,
@@ -3991,7 +4004,7 @@
                   "severity": "Medium",
                   "type": "Tampering",
                   "description": "Deleting another user's session by guessing a token.",
-                  "mitigation": "Opaque random session tokens, stored hashed, with expiry\nBearer-token authentication decorator",
+                  "mitigation": "Opaque random session tokens, stored hashed, with expiry\nBearer-token authentication",
                   "modelType": "STRIDE",
                   "new": false,
                   "number": 104,
@@ -4181,7 +4194,7 @@
                   "severity": "Medium",
                   "type": "Tampering",
                   "description": "Forged, replayed or expired session accepted for event operations.",
-                  "mitigation": "Opaque random session tokens, stored hashed, with expiry\nBearer-token authentication decorator",
+                  "mitigation": "Opaque random session tokens, stored hashed, with expiry\nBearer-token authentication",
                   "modelType": "STRIDE",
                   "new": false,
                   "number": 107,
@@ -4194,7 +4207,7 @@
                   "severity": "Medium",
                   "type": "Information disclosure",
                   "description": "Lookup returns more session data than user id and role.",
-                  "mitigation": "Bearer-token authentication decorator",
+                  "mitigation": "Bearer-token authentication",
                   "modelType": "STRIDE",
                   "new": false,
                   "number": 108,
@@ -4753,7 +4766,7 @@
             },
             "attrs": {
               "text": {
-                "text": "Event_Store"
+                "text": "Events"
               },
               "topLine": {
                 "stroke": "red",
@@ -4854,7 +4867,7 @@
             "id": "27ac93b7-1a50-4eb2-beca-3d983121259c",
             "data": {
               "type": "tm.Store",
-              "name": "Event_Store",
+              "name": "Events",
               "description": "Events, seat inventory and promo codes.",
               "outOfScope": false,
               "isTrustBoundary": false,
@@ -4938,7 +4951,7 @@
             },
             "attrs": {
               "text": {
-                "text": "Ticket_Store"
+                "text": "Tickets"
               },
               "topLine": {
                 "stroke": "red",
@@ -5039,7 +5052,7 @@
             "id": "506c12bb-b57a-4dcd-b039-59b5fcb4caea",
             "data": {
               "type": "tm.Store",
-              "name": "Ticket_Store",
+              "name": "Tickets",
               "description": "Tickets with owner, price paid and purchase time; transfer history.",
               "outOfScope": false,
               "isTrustBoundary": false,
@@ -5396,6 +5409,6 @@
     ],
     "diagramTop": 1,
     "reviewer": "",
-    "threatTop": 145
+    "threatTop": 146
   }
 }
