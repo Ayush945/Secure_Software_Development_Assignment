@@ -10,29 +10,30 @@ hide stereotype
 
 'Define appearance for misuse, mitigation, and regular use
 skinparam usecase {
-  BackgroundColor<<regularUse>> #DAE8FC
-  BorderColor<<regularUse>>     #6C8EBF
-  BackgroundColor<<misuse>>     #F8CECC
-  BorderColor<<misuse>>         #B85450
-  BackgroundColor<<mitigation>> #D5E8D4
-  BorderColor<<mitigation>>     #82B366
+  BackgroundColor<<regularUse>> #DCEBFA
+  BorderColor<<regularUse>>     #527DAA
+
+  BackgroundColor<<misuse>>     #F7DFE3
+  BorderColor<<misuse>>         #B85C70
+
+  BackgroundColor<<mitigation>> #DCEFE7
+  BorderColor<<mitigation>>     #47866D
 }
 
-
 skinparam actor {
-  BackgroundColor<<misuser>> #F8CECC
-  BorderColor<<misuser>>     #B85450
+  BackgroundColor<<misuser>> #F7DFE3
+  BorderColor<<misuser>>     #B85C70
 }
 
 ' Legitimate Users
-actor "Attendees" as tm_Actor_Attendee
-actor "Organizers" as tm_Actor_Organizer
+actor "Attendee" as tm_Actor_Attendee
+actor "Organizer" as tm_Actor_Organizer
 
 
 
 ' Misusers (attackers)
 actor "Malicious attendee" as MaliciousAttendee <<misuser>>
-actor "Malicious organizer" as MaliciousOrganizer <<misuse>>
+actor "Malicious organizer" as MaliciousOrganizer <<misuser>>
 actor "External attacker" as ExternalAttacker <<misuser>>
 
 
@@ -57,7 +58,7 @@ rectangle "Event Ticketing System"{
   usecase "View own event"          as tm_Flow_organizer_event_view_request  <<regularUse>>
 
     ' Misuse cases
-    usecase "Access another user's ticket"        as AccessOthersTicket   <<misuse>>
+  usecase "Access another user's ticket"        as AccessOthersTicket   <<misuse>>
   usecase "Transfer a ticket not owned"         as TransferNotOwned     <<misuse>>
   usecase "Transfer one ticket twice (race)"    as DoubleTransfer       <<misuse>>
   usecase "Enumerate registered users"          as EnumerateUsers       <<misuse>>
@@ -95,5 +96,133 @@ rectangle "Event Ticketing System"{
 }
 
 
+
+' Legitimate users use the system
+tm_Actor_Attendee --> tm_Flow_attendee_registration_request
+tm_Actor_Attendee --> tm_Flow_attendee_login_request
+tm_Actor_Attendee --> tm_Flow_attendee_logout_request
+tm_Actor_Attendee --> tm_Flow_event_search_request
+tm_Actor_Attendee --> tm_Flow_attendee_event_view_request
+tm_Actor_Attendee --> tm_Flow_purchase_request
+tm_Actor_Attendee --> tm_Flow_ticket_list_request
+tm_Actor_Attendee --> tm_Flow_single_ticket_request
+tm_Actor_Attendee --> tm_Flow_transfer_request
+
+tm_Actor_Organizer --> tm_Flow_organizer_login_request
+tm_Actor_Organizer --> tm_Flow_organizer_logout_request
+tm_Actor_Organizer --> tm_Flow_create_event_request
+tm_Actor_Organizer --> tm_Flow_publish_event_request
+tm_Actor_Organizer --> tm_Flow_add_promo_code_request
+tm_Actor_Organizer --> tm_Flow_organizer_event_view_request
+
+
+
+'  Misusers perform misuse cases 
+MaliciousAttendee --> AccessOthersTicket
+MaliciousAttendee --> TransferNotOwned
+MaliciousAttendee --> DoubleTransfer
+MaliciousAttendee --> EnumerateUsers
+MaliciousAttendee --> SelfPromoteOrganizer
+MaliciousAttendee --> ActAsOrganizer
+MaliciousAttendee --> ReadHiddenEvents
+MaliciousAttendee --> OversellSeats
+MaliciousAttendee --> TamperPrice
+MaliciousAttendee --> DenyAction
+MaliciousOrganizer --> ModifyOthersEvent
+MaliciousOrganizer --> ReadHiddenEvents
+ExternalAttacker --> HijackSession
+ExternalAttacker --> FloodService
+
+
+
+' Misuse cases threaten legitimate use cases 
+AccessOthersTicket ..> tm_Flow_single_ticket_request        : <<threatens>>
+AccessOthersTicket ..> tm_Flow_ticket_list_request          : <<threatens>>
+TransferNotOwned ..> tm_Flow_transfer_request               : <<threatens>>
+DoubleTransfer ..> tm_Flow_transfer_request                 : <<threatens>>
+EnumerateUsers ..> tm_Flow_transfer_request                 : <<threatens>>
+SelfPromoteOrganizer ..> tm_Flow_attendee_registration_request : <<threatens>>
+ActAsOrganizer ..> tm_Flow_create_event_request             : <<threatens>>
+ModifyOthersEvent ..> tm_Flow_publish_event_request         : <<threatens>>
+ModifyOthersEvent ..> tm_Flow_add_promo_code_request        : <<threatens>>
+ReadHiddenEvents ..> tm_Flow_event_search_request           : <<threatens>>
+ReadHiddenEvents ..> tm_Flow_attendee_event_view_request    : <<threatens>>
+ReadHiddenEvents ..> tm_Flow_organizer_event_view_request   : <<threatens>>
+OversellSeats ..> tm_Flow_purchase_request                  : <<threatens>>
+TamperPrice ..> tm_Flow_purchase_request                    : <<threatens>>
+HijackSession ..> tm_Flow_attendee_login_request            : <<threatens>>
+HijackSession ..> tm_Flow_organizer_login_request           : <<threatens>>
+FloodService ..> tm_Flow_event_search_request               : <<threatens>>
+FloodService ..> tm_Flow_attendee_registration_request      : <<threatens>>
+DenyAction ..> tm_Flow_purchase_request                     : <<threatens>>
+DenyAction ..> tm_Flow_transfer_request                     : <<threatens>>
+
+
+
+' Security use cases mitigate misuse cases
+AuthenticateToken ..> AccessOthersTicket   : <<mitigates>>
+VerifyOwnership ..> AccessOthersTicket     : <<mitigates>>
+UniformErrors ..> AccessOthersTicket       : <<mitigates>>
+AuthenticateToken ..> TransferNotOwned     : <<mitigates>>
+VerifyOwnership ..> TransferNotOwned       : <<mitigates>>
+AtomicOwnership ..> TransferNotOwned       : <<mitigates>>
+AtomicOwnership ..> DoubleTransfer         : <<mitigates>>
+ValidateRecipient ..> EnumerateUsers       : <<mitigates>>
+RateLimit ..> EnumerateUsers               : <<mitigates>>
+ProvisionOrganizers ..> SelfPromoteOrganizer : <<mitigates>>
+ValidateInput ..> SelfPromoteOrganizer     : <<mitigates>>
+EnforceRoles ..> ActAsOrganizer            : <<mitigates>>
+VerifyEventOrganizer ..> ModifyOthersEvent : <<mitigates>>
+ShowPublishedOnly ..> ReadHiddenEvents     : <<mitigates>>
+UniformErrors ..> ReadHiddenEvents         : <<mitigates>>
+AtomicSeats ..> OversellSeats              : <<mitigates>>
+DbConstraints ..> OversellSeats            : <<mitigates>>
+ServerPrice ..> TamperPrice                : <<mitigates>>
+ValidateInput ..> TamperPrice              : <<mitigates>>
+ThrottleLogin ..> HijackSession            : <<mitigates>>
+SecureSessions ..> HijackSession           : <<mitigates>>
+HashPasswords ..> HijackSession            : <<mitigates>>
+EnforceHttps ..> HijackSession             : <<mitigates>>
+RateLimit ..> FloodService                 : <<mitigates>>
+AuditLog ..> DenyAction                    : <<mitigates>>
+
+
+
+' Legitimate use cases include the security use cases
+tm_Flow_single_ticket_request ..> AuthenticateToken          : <<include>>
+tm_Flow_single_ticket_request ..> VerifyOwnership            : <<include>>
+tm_Flow_single_ticket_request ..> UniformErrors              : <<include>>
+tm_Flow_ticket_list_request ..> AuthenticateToken            : <<include>>
+tm_Flow_ticket_list_request ..> VerifyOwnership              : <<include>>
+tm_Flow_transfer_request ..> AuthenticateToken               : <<include>>
+tm_Flow_transfer_request ..> VerifyOwnership                 : <<include>>
+tm_Flow_transfer_request ..> AtomicOwnership                 : <<include>>
+tm_Flow_transfer_request ..> ValidateRecipient               : <<include>>
+tm_Flow_transfer_request ..> RateLimit                       : <<include>>
+tm_Flow_transfer_request ..> AuditLog                        : <<include>>
+tm_Flow_attendee_registration_request ..> ValidateInput      : <<include>>
+tm_Flow_attendee_registration_request ..> ProvisionOrganizers : <<include>>
+tm_Flow_attendee_registration_request ..> RateLimit          : <<include>>
+tm_Flow_create_event_request ..> EnforceRoles                : <<include>>
+tm_Flow_publish_event_request ..> VerifyEventOrganizer       : <<include>>
+tm_Flow_add_promo_code_request ..> VerifyEventOrganizer      : <<include>>
+tm_Flow_event_search_request ..> ShowPublishedOnly           : <<include>>
+tm_Flow_event_search_request ..> RateLimit                   : <<include>>
+tm_Flow_attendee_event_view_request ..> ShowPublishedOnly    : <<include>>
+tm_Flow_attendee_event_view_request ..> UniformErrors        : <<include>>
+tm_Flow_organizer_event_view_request ..> ShowPublishedOnly   : <<include>>
+tm_Flow_purchase_request ..> AtomicSeats                     : <<include>>
+tm_Flow_purchase_request ..> DbConstraints                   : <<include>>
+tm_Flow_purchase_request ..> ServerPrice                     : <<include>>
+tm_Flow_purchase_request ..> ValidateInput                   : <<include>>
+tm_Flow_purchase_request ..> AuditLog                        : <<include>>
+tm_Flow_attendee_login_request ..> ThrottleLogin             : <<include>>
+tm_Flow_attendee_login_request ..> SecureSessions            : <<include>>
+tm_Flow_attendee_login_request ..> HashPasswords             : <<include>>
+tm_Flow_attendee_login_request ..> EnforceHttps              : <<include>>
+tm_Flow_organizer_login_request ..> ThrottleLogin            : <<include>>
+tm_Flow_organizer_login_request ..> SecureSessions           : <<include>>
+tm_Flow_organizer_login_request ..> HashPasswords            : <<include>>
+tm_Flow_organizer_login_request ..> EnforceHttps             : <<include>>
 
 @enduml
