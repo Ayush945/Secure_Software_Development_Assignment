@@ -4,20 +4,22 @@ Every module of the application must be imported from this file, directly or thr
 The routes that should be implemented are described in API.md. 
 """
 
-
 from __future__ import annotations
 
 from flask import Flask, jsonify, request
 from pydantic import ValidationError
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
-from werkzeug.exceptions import HTTPException
+from werkzeug.exceptions import HTTPException, NotFound, TooManyRequests
 
 import ticketing
-from auth import current_session, require_role, owned_event
+from audit import audit
+from auth import current_session, optional_session, owned_event, require_role
 from database import init_db
-from schemas import LoginRequest, RegisterRequest, CreateEventRequest
+from schemas import CreateEventRequest, LoginRequest, PromoCodeRequest, PurchaseRequest, RegisterRequest, TransferRequest
 from security import DUMMY_HASH, hash_password, verify_password
+from throttle import LoginThrottle
+
 
 def create_app(database_url: str = "sqlite:///tickets.db") -> Flask:
     """Creates the Flask application, using the database at database_url.
@@ -27,8 +29,11 @@ def create_app(database_url: str = "sqlite:///tickets.db") -> Flask:
     """
     app = Flask(__name__)
     app.config["DATABASE_URL"] = database_url
+    app.config["MAX_CONTENT_LENGTH"] = 16 * 1024  # bigger request bodies get 413
     app.extensions["db"] = init_db(database_url)
+    app.extensions["throttle"] = LoginThrottle()
     register_error_handlers(app)
+    register_security_headers(app)
     register_routes(app)
     return app
 
@@ -46,8 +51,15 @@ def create_organizer(app: Flask, username: str, email: str, password: str) -> No
         db.commit()
 
 
-def not_implemented():
-    return jsonify(error="Not implemented"), 501
+def register_security_headers(app: Flask) -> None:
+    @app.after_request
+    def add_headers(response):
+        response.headers["X-Content-Type-Options"] = "nosniff"
+        response.headers["X-Frame-Options"] = "DENY"
+        response.headers["Content-Security-Policy"] = "default-src 'none'; frame-ancestors 'none'"
+        response.headers["Referrer-Policy"] = "no-referrer"
+        response.headers["Cache-Control"] = "no-store"  # keeps tokens out of caches
+        return response
 
 
 def register_error_handlers(app: Flask) -> None:
@@ -61,6 +73,8 @@ def register_error_handlers(app: Flask) -> None:
     @app.errorhandler(HTTPException)
     def http_error(error: HTTPException):
         # 401, 404 and so on as JSON instead of Flask's HTML pages.
+        if error.code in (401, 403, 404, 429):
+            audit("refused", status=error.code, method=request.method, path=request.path)
         return jsonify(error=error.description), error.code
 
 
@@ -77,6 +91,7 @@ def register_routes(app: Flask) -> None:
                     db, data.username, data.email, data.password)
             except IntegrityError:
                 return jsonify(error="Username or email already registered"), 409
+        audit("register", user=attendee.user.username)
         return jsonify(username=attendee.user.username, email=attendee.user.email), 201
 
     @app.post("/login")
@@ -87,6 +102,10 @@ def register_routes(app: Flask) -> None:
         tm.Flow.credential_query
         """
         data = LoginRequest.model_validate(request.get_json(silent=True))
+        throttle = app.extensions["throttle"]
+        key = (request.remote_addr, data.username)
+        if not throttle.allow(key):
+            raise TooManyRequests("Too many login attempts, try again later")
         with app.extensions["db"]() as db:
             user = db.scalar(select(ticketing.User).where(
                 ticketing.User.username == data.username))
@@ -94,9 +113,13 @@ def register_routes(app: Flask) -> None:
                 verify_password(data.password, DUMMY_HASH)
             else:
                 try:
-                    return jsonify(token=user.authenticate(data.password)), 200
+                    token = user.authenticate(data.password)
+                    throttle.reset(key)
+                    audit("login", user=user.username)
+                    return jsonify(token=token), 200
                 except ValueError:
                     pass
+        audit("login_failed", user=data.username)
         return jsonify(error="Wrong username or password"), 401
 
     @app.post("/logout")
@@ -107,6 +130,7 @@ def register_routes(app: Flask) -> None:
         """
         with app.extensions["db"]() as db:
             session = current_session(db)
+            audit("logout", user=session.user.username)
             session.user.log_out(session.token_hash)
         return "", 204
 
@@ -129,8 +153,8 @@ def register_routes(app: Flask) -> None:
             )
             db.add(event)
             db.commit()
+            audit("create_event", user=session.user.username, event=event.id)
             return jsonify(event.to_dict()), 201
-        
 
     @app.post("/events/<int:event_id>/publish")
     def publish_event(event_id: int):
@@ -145,35 +169,112 @@ def register_routes(app: Flask) -> None:
             event = owned_event(db, event_id, session)
             event.published = True
             db.commit()
+            audit("publish_event", user=session.user.username, event=event.id)
             return jsonify(event.to_dict()), 200
 
     @app.post("/events/<int:event_id>/promo-codes")
     def add_promo_code(event_id: int):
-        return not_implemented()
+        """tm.Process.Event_Management
+        tm.Flow.add_promo_code_request
+        tm.Flow.event_token_check
+        tm.Flow.event_query
+        tm.Flow.event_data_write
+        """
+        with app.extensions["db"]() as db:
+            session = current_session(db)
+            event = owned_event(db, event_id, session)
+            data = PromoCodeRequest.model_validate(request.get_json(silent=True))
+            db.add(ticketing.PromoCode(event_id=event.id, **data.model_dump()))
+            try:
+                db.commit()
+            except IntegrityError:
+                return jsonify(error="The event already has this code"), 409
+            audit("add_promo_code", user=session.user.username, event=event.id)
+        return jsonify(data.model_dump()), 201
 
     @app.get("/events")
     def list_events():
-        return not_implemented()
+        """tm.Process.Event_Management
+        tm.Flow.event_search_request
+        tm.Flow.event_token_check
+        """
+        with app.extensions["db"]() as db:
+            optional_session(db)
+            events = ticketing.Attendee.browse_events(db, request.args.get("search", ""))
+            return jsonify([e.to_dict() for e in events]), 200
 
     @app.get("/events/<int:event_id>")
     def get_event(event_id: int):
-        return not_implemented()
+        """tm.Process.Event_Management
+        tm.Flow.attendee_event_view_request
+        tm.Flow.organizer_event_view_request
+        tm.Flow.event_token_check
+        tm.Flow.event_query
+        """
+        with app.extensions["db"]() as db:
+            session = optional_session(db)
+            event = db.get(ticketing.Event, event_id)
+            is_creator = (event is not None and session is not None
+                          and event.organizer_id == session.user_id)
+            if event is None or not (event.published or is_creator):
+                raise NotFound("Event not found")
+            return jsonify(event.to_dict()), 200
 
     @app.post("/events/<int:event_id>/purchase")
     def purchase_ticket(event_id: int):
-        return not_implemented()
+        """tm.Process.Ticket_Purchase
+        tm.Flow.purchase_request
+        tm.Flow.purchase_token_check
+        """
+        with app.extensions["db"]() as db:
+            session = current_session(db)
+            require_role(session, "attendee")
+            # The body is optional, but if one is sent it must be valid.
+            body = request.get_json(silent=True) if request.get_data() else {}
+            data = PurchaseRequest.model_validate(body)
+            attendee = ticketing.Attendee(session.user, db)
+            ticket = attendee.purchase_ticket(event_id, data.promo_code)
+            audit("purchase", user=session.user.username, ticket=ticket.id,
+                  event=event_id, price_paid=ticket.price_paid)
+            return jsonify(ticket.to_dict()), 201
 
     @app.get("/tickets")
     def list_tickets():
-        return not_implemented()
+        """tm.Process.Ticket_Access
+        tm.Flow.ticket_list_request
+        tm.Flow.access_token_check
+        """
+        with app.extensions["db"]() as db:
+            session = current_session(db)
+            tickets = ticketing.Attendee(session.user, db).list_tickets()
+            return jsonify([t.to_dict() for t in tickets]), 200
 
     @app.get("/tickets/<int:ticket_id>")
     def get_ticket(ticket_id: int):
-        return not_implemented()
+        """tm.Process.Ticket_Access
+        tm.Flow.single_ticket_request
+        tm.Flow.access_token_check
+        """
+        with app.extensions["db"]() as db:
+            session = current_session(db)
+            ticket = ticketing.Attendee(session.user, db).view_ticket(ticket_id)
+            return jsonify(ticket.to_dict()), 200
 
     @app.post("/tickets/<int:ticket_id>/transfer")
     def transfer_ticket(ticket_id: int):
-        return not_implemented()
+        """tm.Process.Ticket_Transfer
+        tm.Flow.transfer_request
+        tm.Flow.transfer_token_check
+        """
+        with app.extensions["db"]() as db:
+            session = current_session(db)
+            attendee = ticketing.Attendee(session.user, db)
+            attendee.view_ticket(ticket_id)  # ownership is checked before the body
+            data = TransferRequest.model_validate(request.get_json(silent=True))
+            ticket = attendee.transfer_ticket(ticket_id, data.recipient)
+            audit("transfer", user=session.user.username, ticket=ticket.id,
+                  new_owner=ticket.owner.username)
+            return jsonify(ticket.to_dict()), 200
 
 
 if __name__ == "__main__":

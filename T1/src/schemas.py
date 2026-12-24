@@ -2,8 +2,10 @@
 
 Pydantic ignores unknown fields by default, so a "role" sent to /register has no effect.
 """
-from pydantic import BaseModel, EmailStr, Field, field_validator
 from datetime import datetime
+
+from pydantic import BaseModel, EmailStr, Field, field_validator
+
 
 class RegisterRequest(BaseModel):
     # No "@" or spaces, so a username can never be mistaken for an email address.
@@ -15,6 +17,7 @@ class RegisterRequest(BaseModel):
 class LoginRequest(BaseModel):
     username: str = Field(min_length=1, max_length=64)
     password: str = Field(min_length=1, max_length=128)
+
 
 class CreateEventRequest(BaseModel):
     title: str = Field(min_length=1, max_length=200)
@@ -36,3 +39,17 @@ class CreateEventRequest(BaseModel):
     def to_local_time(cls, value):
         # The database stores times without a time zone.
         return value.astimezone().replace(tzinfo=None) if value.tzinfo else value
+
+
+class PromoCodeRequest(BaseModel):
+    code: str = Field(min_length=1, max_length=64)
+    discount_percent: int = Field(strict=True, ge=1, le=100)
+
+
+class PurchaseRequest(BaseModel):
+    promo_code: str | None = Field(default=None, max_length=64)
+
+
+
+class TransferRequest(BaseModel):
+    recipient: str = Field(min_length=1, max_length=254)

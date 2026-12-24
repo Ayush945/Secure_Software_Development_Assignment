@@ -19,6 +19,14 @@ def current_session(db) -> SessionToken:
         raise Unauthorized("Login required")
     return session
 
+def optional_session(db) -> SessionToken | None:
+    """For public routes: None without a token, but 401 if the token sent is bad."""
+    if "Authorization" not in request.headers:
+        return None
+    return current_session(db)
+
+
+
 def require_role(session: SessionToken, role: str) -> None:
     """Stop with 403 unless the logged in user has this role."""
     if session.user.role != role:

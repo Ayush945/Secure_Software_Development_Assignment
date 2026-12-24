@@ -3,16 +3,21 @@
 Each class docstring starts with the tm identifier of the DFD element it represents.
 Do not rename these classes or change their identifiers. You may add attributes, methods and new classes.
 """
+
+
 from __future__ import annotations
 
 from datetime import datetime, timedelta
+from decimal import Decimal, ROUND_HALF_UP
 from typing import Any
 
-from sqlalchemy import CheckConstraint, ForeignKey, String
+from sqlalchemy import CheckConstraint, ForeignKey, String, UniqueConstraint, select, update
 from sqlalchemy.orm import Mapped, mapped_column, object_session, relationship
 
 from database import Base
 from security import hash_password, hash_token, new_token, verify_password
+
+from werkzeug.exceptions import BadRequest, Conflict, NotFound
 
 
 class User(Base):
@@ -77,15 +82,73 @@ class Attendee:
         return cls(user, db)
 
     @classmethod
-    def browse_events(cls, db: Any, search_text: str = "") -> list[Event]: ...
+    def browse_events(cls, db: Any, search_text: str = "") -> list[Event]:
+        """tm.Flow.event_query
 
-    def purchase_ticket(self, event_id: int, promo_code: str | None = None) -> Ticket: ...
+        Published events that have not happened yet, optionally filtered by text.
+        """
+        query = (select(Event)
+                 .where(Event.published, Event.date > datetime.now())
+                 .order_by(Event.date))
+        wanted = search_text.casefold()
+        return [e for e in db.scalars(query)
+                if wanted in e.title.casefold() or wanted in e.description.casefold()]
 
-    def list_tickets(self) -> list[Ticket]: ...
+    def purchase_ticket(self, event_id: int, promo_code: str | None = None) -> Ticket:
+        """tm.Flow.purchase_query
+        tm.Flow.ticket_record
+        """
+        event = self.db.get(Event, event_id)
+        if event is None or not event.published:
+            raise NotFound("Event not found")
 
-    def view_ticket(self, ticket_id: int) -> Ticket: ...
+        discount = 0
+        if promo_code is not None:
+            promo = self.db.scalar(select(PromoCode).where(
+                PromoCode.event_id == event.id, PromoCode.code == promo_code))
+            if promo is None:
+                raise BadRequest("Unknown promo code")
+            discount = promo.discount_percent
 
-    def transfer_ticket(self, ticket_id: int, recipient_username_or_email: str) -> Ticket: ...
+        # The price is worked out here, never taken from the request.
+        price = Decimal(str(event.price)) * (100 - discount) / 100
+
+        if not event.reserve_seat():
+            raise Conflict("Event is sold out")
+        ticket = Ticket(event=event, owner=self.user,
+                        price_paid=float(price.quantize(Decimal("0.01"), ROUND_HALF_UP)))
+        self.db.add(ticket)
+        self.db.commit()  # seat and ticket are saved together, or not at all
+        return ticket
+
+    def list_tickets(self) -> list[Ticket]:
+        """tm.Flow.ticket_query"""
+        query = select(Ticket).where(Ticket.owner_id == self.user.id).order_by(Ticket.id)
+        return list(self.db.scalars(query))
+
+    def view_ticket(self, ticket_id: int) -> Ticket:
+        """tm.Flow.ticket_query"""
+        # Ownership is part of the query, so another user's ticket is never loaded.
+        ticket = self.db.scalar(select(Ticket).where(
+            Ticket.id == ticket_id, Ticket.owner_id == self.user.id))
+        if ticket is None:
+            raise NotFound("Ticket not found")
+        return ticket
+
+    def transfer_ticket(self, ticket_id: int, recipient_username_or_email: str) -> Ticket:
+        """tm.Flow.ownership_query
+        tm.Flow.recipient_query
+        """
+        ticket = self.view_ticket(ticket_id)  # 404 unless this user owns it
+
+        value = recipient_username_or_email
+        match = User.email == value.lower() if "@" in value else User.username == value
+        recipient = self.db.scalar(select(User).where(match, User.role == "attendee"))
+        if recipient is None or recipient.id == self.user.id:
+            raise BadRequest("Recipient must be another registered attendee")
+
+        ticket.transfer_ownership(recipient)
+        return ticket
 
 
 class Event(Base):
@@ -110,8 +173,17 @@ class Event(Base):
     organizer_id: Mapped[int] = mapped_column(ForeignKey("users.id"))
     organizer: Mapped[User] = relationship()
 
-    def reserve_seat(self) -> bool: ...
-    
+    def reserve_seat(self) -> bool:
+        """tm.Flow.inventory_update
+
+        Take one seat in a single statement, so two buyers cannot get the last one.
+        """
+        result = object_session(self).execute(
+            update(Event)
+            .where(Event.id == self.id, Event.seats_left > 0)
+            .values(seats_left=Event.seats_left - 1))
+        return result.rowcount == 1
+
     def to_dict(self) -> dict:
         """The event object described in API.md."""
         return {
@@ -127,6 +199,22 @@ class Event(Base):
             "organizer": self.organizer.username,
         }
 
+
+class PromoCode(Base):
+    """tm.Store.Events"""
+
+    __tablename__ = "promo_codes"
+    __table_args__ = (
+        UniqueConstraint("event_id", "code"),
+        CheckConstraint("discount_percent BETWEEN 1 AND 100"),
+    )
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    event_id: Mapped[int] = mapped_column(ForeignKey("events.id"))
+    code: Mapped[str] = mapped_column(String(64))
+    discount_percent: Mapped[int]
+
+
 class Ticket(Base):
     """tm.Store.Tickets"""
 
@@ -141,7 +229,32 @@ class Ticket(Base):
     event: Mapped[Event] = relationship()
     owner: Mapped[User] = relationship()
 
-    def transfer_ownership(self, new_owner: User) -> None: ...
+    def transfer_ownership(self, new_owner: User) -> None:
+        """tm.Flow.ownership_update
+
+        The change only happens if the owner is still who we think it is.
+        """
+        db = object_session(self)
+        result = db.execute(
+            update(Ticket)
+            .where(Ticket.id == self.id, Ticket.owner_id == self.owner_id)
+            .values(owner_id=new_owner.id)
+            .execution_options(synchronize_session=False))
+        if result.rowcount != 1:
+            raise NotFound("Ticket not found")
+        db.commit()
+        db.refresh(self)
+        self.owner = new_owner
+
+    def to_dict(self) -> dict:
+        """The ticket object described in API.md."""
+        return {
+            "id": self.id,
+            "event_id": self.event_id,
+            "owner": self.owner.username,
+            "price_paid": self.price_paid,
+            "purchased_at": self.purchased_at.isoformat(timespec="seconds"),
+        }
 
 
 class SessionToken(Base):
