@@ -1,0 +1,10 @@
+void  ncl.bank.Beneficiary:receive(double amount)
+{
+double $stack3;
+  double $stack4;
+   $stack3=this.received;
+ $stack4=($stack3+amount);
+ this.received=$stack4;
+ return;
+ }
+

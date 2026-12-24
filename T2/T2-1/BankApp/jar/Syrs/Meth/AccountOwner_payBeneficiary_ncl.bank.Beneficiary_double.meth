@@ -1,0 +1,12 @@
+void  ncl.bank.AccountOwner:payBeneficiary(ncl.bank.Beneficiary b,double amount)
+{
+boolean success;
+  ncl.bank.Account $stack5;
+   $stack5=this.account;
+ success = $stack5.withdraw(amount);
+ b.transferStatus(success);
+ if (success==0) goto label2;
+ label1:b.receive(amount);
+ label2:return;
+ }
+

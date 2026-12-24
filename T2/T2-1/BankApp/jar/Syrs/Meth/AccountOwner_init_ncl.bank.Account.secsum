@@ -1,0 +1,5 @@
+ncl.bank.AccountOwner (ncl.bank.Account account) {
+  guard = tt;
+  ret(obj_level(account)) = pc ⊔ level(this) ⊔ obj_level(account) ⊔ obj_level(this);
+  ret(obj_level(this)) = pc ⊔ level(account) ⊔ level(this) ⊔ obj_level(account) ⊔ obj_level(this);
+}

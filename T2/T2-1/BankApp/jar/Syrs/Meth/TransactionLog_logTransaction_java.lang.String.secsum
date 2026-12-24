@@ -1,0 +1,5 @@
+void ncl.bank.TransactionLog:logTransaction (java.lang.String message) {
+  guard = pc ⊔ level(message) ⊔ obj_level(message) = ⊥;
+  ret(obj_level(message)) = ⊥;
+  ret(obj_level(this)) = obj_level(this);
+}

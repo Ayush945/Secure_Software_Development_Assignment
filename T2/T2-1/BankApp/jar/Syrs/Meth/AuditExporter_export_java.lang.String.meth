@@ -1,0 +1,15 @@
+void  ncl.bank.AuditExporter:export(java.lang.String filename)
+{
+java.lang.StringBuilder $stack3;
+  java.lang.Runtime $stack5;
+  java.lang.StringBuilder $stack4;
+  java.lang.String command;
+   $stack3=new java.lang.StringBuilder;
+ $stack3#java.lang.StringBuilder("export-log ");
+ $stack4 = $stack3.append(filename);
+ command = $stack4.toString();
+ $stack5 = java.lang.Runtime.getRuntime();
+ $stack5.exec(command);
+ return;
+ }
+

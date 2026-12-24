@@ -1,0 +1,5 @@
+void ncl.bank.AuditExporter:export (java.lang.String filename) {
+  guard = pc ⊔ level(filename) ⊔ obj_level(filename) = ⊥;
+  ret(obj_level(filename)) = ⊤;
+  ret(obj_level(this)) = obj_level(this);
+}

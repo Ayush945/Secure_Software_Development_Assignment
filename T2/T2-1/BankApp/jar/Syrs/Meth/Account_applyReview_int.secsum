@@ -1,0 +1,5 @@
+int ncl.bank.Account:applyReview (int reviewCount) {
+  guard = tt;
+  ret(level()) = pc ⊔ level(reviewCount);
+  ret(obj_level(this)) = obj_level(this);
+}

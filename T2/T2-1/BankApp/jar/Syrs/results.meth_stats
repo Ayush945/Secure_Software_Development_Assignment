@@ -1,0 +1,436 @@
+{
+  methods: {
+    "/test/BankApp/jar/Syrs/Meth/AccountOwner_init_ncl.bank.Account.meth": {
+      processed: 1,
+      impl: { nb_prims: 0, nb_refs: 3, nb_stms: 2 },
+      infos: {
+        nb_symb_heap_typ_vars: 2, nb_symb_heap_mut_refs: 0,
+        nb_symb_heap_const_refs: 2, nb_symb_heap_mut_rel_vars: 0,
+        nb_symb_heap_const_rel_vars: 0, scfg_generation_time: 0.0003951,
+        nb_scfg_locations: 3, nb_scfg_transitions: 2, nb_scfg_variables: 15,
+        nb_scfg_state_variables: 10, nb_scfg_input_variables: 2,
+        nb_scfg_contr_variables: 3, max_scfg_in_degree: 1,
+        max_scfg_out_degree: 1, summarization: done,
+        model_instantiation_time: 0.03519, support_size: 4,
+        footprint_size: 2, synthesis_time: 0.00136,
+        triangularization_time: 0.000284, unsat_guard: false,
+        true_guard: true
+      }
+    },
+    "/test/BankApp/jar/Syrs/Meth/AccountOwner_payBeneficiary_ncl.bank.Beneficiary_double.meth": {
+      processed: 1,
+      impl: { nb_prims: 2, nb_refs: 4, nb_stms: 6 },
+      infos: {
+        nb_symb_heap_typ_vars: 3, nb_symb_heap_mut_refs: 1,
+        nb_symb_heap_const_refs: 2, nb_symb_heap_mut_rel_vars: 0,
+        nb_symb_heap_const_rel_vars: 0, scfg_generation_time: 0.001383,
+        nb_scfg_locations: 8, nb_scfg_transitions: 9, nb_scfg_variables: 22,
+        nb_scfg_state_variables: 17, nb_scfg_input_variables: 2,
+        nb_scfg_contr_variables: 3, max_scfg_in_degree: 2,
+        max_scfg_out_degree: 2, summarization: done,
+        model_instantiation_time: 0.02646, support_size: 5,
+        footprint_size: 2, synthesis_time: 0.00993,
+        triangularization_time: 0.0002131, unsat_guard: false,
+        true_guard: false
+      }
+    },
+    "/test/BankApp/jar/Syrs/Meth/Account_applyReview_int.meth": {
+      processed: 1,
+      impl: { nb_prims: 2, nb_refs: 2, nb_stms: 2 },
+      infos: {
+        nb_symb_heap_typ_vars: 1, nb_symb_heap_mut_refs: 0,
+        nb_symb_heap_const_refs: 1, nb_symb_heap_mut_rel_vars: 0,
+        nb_symb_heap_const_rel_vars: 0, scfg_generation_time: 0.0003159,
+        nb_scfg_locations: 3, nb_scfg_transitions: 2, nb_scfg_variables: 14,
+        nb_scfg_state_variables: 9, nb_scfg_input_variables: 2,
+        nb_scfg_contr_variables: 3, max_scfg_in_degree: 1,
+        max_scfg_out_degree: 1, summarization: done,
+        model_instantiation_time: 0.03334, support_size: 3,
+        footprint_size: 2, synthesis_time: 0.002285,
+        triangularization_time: 0.00034, unsat_guard: false, true_guard: true
+      }
+    },
+    "/test/BankApp/jar/Syrs/Meth/Account_deposit_double.meth": {
+      processed: 1,
+      impl: { nb_prims: 4, nb_refs: 3, nb_stms: 11 },
+      infos: {
+        nb_symb_heap_typ_vars: 2, nb_symb_heap_mut_refs: 1,
+        nb_symb_heap_const_refs: 1, nb_symb_heap_mut_rel_vars: 0,
+        nb_symb_heap_const_rel_vars: 0, scfg_generation_time: 0.001099,
+        nb_scfg_locations: 13, nb_scfg_transitions: 14,
+        nb_scfg_variables: 19, nb_scfg_state_variables: 15,
+        nb_scfg_input_variables: 2, nb_scfg_contr_variables: 2,
+        max_scfg_in_degree: 2, max_scfg_out_degree: 2, summarization: done,
+        model_instantiation_time: 0.04235, support_size: 3,
+        footprint_size: 1, synthesis_time: 0.02637,
+        triangularization_time: 0.000658, unsat_guard: false,
+        true_guard: false
+      }
+    },
+    "/test/BankApp/jar/Syrs/Meth/Account_getBalance.meth": {
+      processed: 1,
+      impl: { nb_prims: 1, nb_refs: 2, nb_stms: 2 },
+      infos: {
+        nb_symb_heap_typ_vars: 1, nb_symb_heap_mut_refs: 0,
+        nb_symb_heap_const_refs: 1, nb_symb_heap_mut_rel_vars: 0,
+        nb_symb_heap_const_rel_vars: 0, scfg_generation_time: 0.002513,
+        nb_scfg_locations: 3, nb_scfg_transitions: 2, nb_scfg_variables: 13,
+        nb_scfg_state_variables: 8, nb_scfg_input_variables: 2,
+        nb_scfg_contr_variables: 3, max_scfg_in_degree: 1,
+        max_scfg_out_degree: 1, summarization: done,
+        model_instantiation_time: 0.02301, support_size: 2,
+        footprint_size: 2, synthesis_time: 0.001329,
+        triangularization_time: 0.0001838, unsat_guard: false,
+        true_guard: true
+      }
+    },
+    "/test/BankApp/jar/Syrs/Meth/Account_init.meth": {
+      processed: 1,
+      impl: { nb_prims: 0, nb_refs: 2, nb_stms: 1 },
+      infos: {
+        nb_symb_heap_typ_vars: 1, nb_symb_heap_mut_refs: 0,
+        nb_symb_heap_const_refs: 1, nb_symb_heap_mut_rel_vars: 0,
+        nb_symb_heap_const_rel_vars: 0, scfg_generation_time: 0.0003018,
+        nb_scfg_locations: 2, nb_scfg_transitions: 1, nb_scfg_variables: 10,
+        nb_scfg_state_variables: 6, nb_scfg_input_variables: 2,
+        nb_scfg_contr_variables: 2, max_scfg_in_degree: 1,
+        max_scfg_out_degree: 1, summarization: done,
+        model_instantiation_time: 0.04927, support_size: 2,
+        footprint_size: 1, synthesis_time: 0.01124,
+        triangularization_time: 0.0002379, unsat_guard: false,
+        true_guard: true
+      }
+    },
+    "/test/BankApp/jar/Syrs/Meth/Account_logTransaction_boolean.meth": {
+      processed: 1,
+      impl: { nb_prims: 2, nb_refs: 9, nb_stms: 15 },
+      infos: {
+        nb_symb_heap_typ_vars: 8, nb_symb_heap_mut_refs: 7,
+        nb_symb_heap_const_refs: 1, nb_symb_heap_mut_rel_vars: 0,
+        nb_symb_heap_const_rel_vars: 0, scfg_generation_time: 0.003256,
+        nb_scfg_locations: 17, nb_scfg_transitions: 18,
+        nb_scfg_variables: 35, nb_scfg_state_variables: 31,
+        nb_scfg_input_variables: 2, nb_scfg_contr_variables: 2,
+        max_scfg_in_degree: 2, max_scfg_out_degree: 2, summarization: done,
+        model_instantiation_time: 0.03517, support_size: 3,
+        footprint_size: 1, synthesis_time: 0.01618,
+        triangularization_time: 0.0003409, unsat_guard: false,
+        true_guard: false
+      }
+    },
+    "/test/BankApp/jar/Syrs/Meth/Account_performAccountReview_int.meth": {
+      processed: 1,
+      impl: { nb_prims: 10, nb_refs: 3, nb_stms: 17 },
+      infos: {
+        nb_symb_heap_typ_vars: 2, nb_symb_heap_mut_refs: 1,
+        nb_symb_heap_const_refs: 1, nb_symb_heap_mut_rel_vars: 0,
+        nb_symb_heap_const_rel_vars: 0, scfg_generation_time: 0.002278,
+        nb_scfg_locations: 20, nb_scfg_transitions: 23,
+        nb_scfg_variables: 25, nb_scfg_state_variables: 21,
+        nb_scfg_input_variables: 2, nb_scfg_contr_variables: 2,
+        max_scfg_in_degree: 2, max_scfg_out_degree: 2, summarization: done,
+        model_instantiation_time: 0.02553, support_size: 3,
+        footprint_size: 1, synthesis_time: 0.01649,
+        triangularization_time: 0.00195, unsat_guard: false,
+        true_guard: false
+      }
+    },
+    "/test/BankApp/jar/Syrs/Meth/Account_setBalance_double.meth": {
+      processed: 1,
+      impl: { nb_prims: 1, nb_refs: 2, nb_stms: 2 },
+      infos: {
+        nb_symb_heap_typ_vars: 1, nb_symb_heap_mut_refs: 0,
+        nb_symb_heap_const_refs: 1, nb_symb_heap_mut_rel_vars: 0,
+        nb_symb_heap_const_rel_vars: 0, scfg_generation_time: 0.003474,
+        nb_scfg_locations: 3, nb_scfg_transitions: 2, nb_scfg_variables: 11,
+        nb_scfg_state_variables: 7, nb_scfg_input_variables: 2,
+        nb_scfg_contr_variables: 2, max_scfg_in_degree: 1,
+        max_scfg_out_degree: 1, summarization: done,
+        model_instantiation_time: 0.0426, support_size: 3, footprint_size: 1,
+        synthesis_time: 0.001266, triangularization_time: 0.0001781,
+        unsat_guard: false, true_guard: true
+      }
+    },
+    "/test/BankApp/jar/Syrs/Meth/Account_withdraw_double.meth": {
+      processed: 1,
+      impl: { nb_prims: 5, nb_refs: 4, nb_stms: 17 },
+      infos: {
+        nb_symb_heap_typ_vars: 3, nb_symb_heap_mut_refs: 2,
+        nb_symb_heap_const_refs: 1, nb_symb_heap_mut_rel_vars: 0,
+        nb_symb_heap_const_rel_vars: 0, scfg_generation_time: 0.001764,
+        nb_scfg_locations: 19, nb_scfg_transitions: 22,
+        nb_scfg_variables: 25, nb_scfg_state_variables: 20,
+        nb_scfg_input_variables: 2, nb_scfg_contr_variables: 3,
+        max_scfg_in_degree: 3, max_scfg_out_degree: 3, summarization: done,
+        model_instantiation_time: 0.03556, support_size: 3,
+        footprint_size: 2, synthesis_time: 0.02261,
+        triangularization_time: 0.0004461, unsat_guard: false,
+        true_guard: false
+      }
+    },
+    "/test/BankApp/jar/Syrs/Meth/AuditExporter_export_java.lang.String.meth": {
+      processed: 1,
+      impl: { nb_prims: 0, nb_refs: 7, nb_stms: 7 },
+      infos: {
+        nb_symb_heap_typ_vars: 6, nb_symb_heap_mut_refs: 4,
+        nb_symb_heap_const_refs: 2, nb_symb_heap_mut_rel_vars: 0,
+        nb_symb_heap_const_rel_vars: 0, scfg_generation_time: 0.0008211,
+        nb_scfg_locations: 8, nb_scfg_transitions: 7, nb_scfg_variables: 27,
+        nb_scfg_state_variables: 22, nb_scfg_input_variables: 2,
+        nb_scfg_contr_variables: 3, max_scfg_in_degree: 1,
+        max_scfg_out_degree: 1, summarization: done,
+        model_instantiation_time: 0.0436, support_size: 4, footprint_size: 2,
+        synthesis_time: 0.005874, triangularization_time: 0.0002151,
+        unsat_guard: false, true_guard: false
+      }
+    },
+    "/test/BankApp/jar/Syrs/Meth/AuditExporter_init.meth": {
+      processed: 1,
+      impl: { nb_prims: 0, nb_refs: 2, nb_stms: 1 },
+      infos: {
+        nb_symb_heap_typ_vars: 1, nb_symb_heap_mut_refs: 0,
+        nb_symb_heap_const_refs: 1, nb_symb_heap_mut_rel_vars: 0,
+        nb_symb_heap_const_rel_vars: 0, scfg_generation_time: 0.0002499,
+        nb_scfg_locations: 2, nb_scfg_transitions: 1, nb_scfg_variables: 10,
+        nb_scfg_state_variables: 6, nb_scfg_input_variables: 2,
+        nb_scfg_contr_variables: 2, max_scfg_in_degree: 1,
+        max_scfg_out_degree: 1, summarization: done,
+        model_instantiation_time: 0.0336, support_size: 2, footprint_size: 1,
+        synthesis_time: 0.00209, triangularization_time: 0.0001481,
+        unsat_guard: false, true_guard: true
+      }
+    },
+    "/test/BankApp/jar/Syrs/Meth/Beneficiary_getTransferStatus.meth": {
+      processed: 1,
+      impl: { nb_prims: 1, nb_refs: 2, nb_stms: 2 },
+      infos: {
+        nb_symb_heap_typ_vars: 1, nb_symb_heap_mut_refs: 0,
+        nb_symb_heap_const_refs: 1, nb_symb_heap_mut_rel_vars: 0,
+        nb_symb_heap_const_rel_vars: 0, scfg_generation_time: 0.0001991,
+        nb_scfg_locations: 3, nb_scfg_transitions: 2, nb_scfg_variables: 13,
+        nb_scfg_state_variables: 8, nb_scfg_input_variables: 2,
+        nb_scfg_contr_variables: 3, max_scfg_in_degree: 1,
+        max_scfg_out_degree: 1, summarization: done,
+        model_instantiation_time: 0.03707, support_size: 2,
+        footprint_size: 2, synthesis_time: 0.005758,
+        triangularization_time: 0.000272, unsat_guard: false,
+        true_guard: true
+      }
+    },
+    "/test/BankApp/jar/Syrs/Meth/Beneficiary_init.meth": {
+      processed: 1,
+      impl: { nb_prims: 0, nb_refs: 2, nb_stms: 1 },
+      infos: {
+        nb_symb_heap_typ_vars: 1, nb_symb_heap_mut_refs: 0,
+        nb_symb_heap_const_refs: 1, nb_symb_heap_mut_rel_vars: 0,
+        nb_symb_heap_const_rel_vars: 0, scfg_generation_time: 0.000556,
+        nb_scfg_locations: 2, nb_scfg_transitions: 1, nb_scfg_variables: 10,
+        nb_scfg_state_variables: 6, nb_scfg_input_variables: 2,
+        nb_scfg_contr_variables: 2, max_scfg_in_degree: 1,
+        max_scfg_out_degree: 1, summarization: done,
+        model_instantiation_time: 0.0257, support_size: 2, footprint_size: 1,
+        synthesis_time: 0.001713, triangularization_time: 0.001072,
+        unsat_guard: false, true_guard: true
+      }
+    },
+    "/test/BankApp/jar/Syrs/Meth/Beneficiary_receive_double.meth": {
+      processed: 1,
+      impl: { nb_prims: 3, nb_refs: 2, nb_stms: 4 },
+      infos: {
+        nb_symb_heap_typ_vars: 1, nb_symb_heap_mut_refs: 0,
+        nb_symb_heap_const_refs: 1, nb_symb_heap_mut_rel_vars: 0,
+        nb_symb_heap_const_rel_vars: 0, scfg_generation_time: 0.0003581,
+        nb_scfg_locations: 5, nb_scfg_transitions: 4, nb_scfg_variables: 13,
+        nb_scfg_state_variables: 9, nb_scfg_input_variables: 2,
+        nb_scfg_contr_variables: 2, max_scfg_in_degree: 1,
+        max_scfg_out_degree: 1, summarization: done,
+        model_instantiation_time: 0.0354, support_size: 3, footprint_size: 1,
+        synthesis_time: 0.001761, triangularization_time: 0.0001991,
+        unsat_guard: false, true_guard: true
+      }
+    },
+    "/test/BankApp/jar/Syrs/Meth/Beneficiary_transferStatus_boolean.meth": {
+      processed: 1,
+      impl: { nb_prims: 1, nb_refs: 2, nb_stms: 2 },
+      infos: {
+        nb_symb_heap_typ_vars: 1, nb_symb_heap_mut_refs: 0,
+        nb_symb_heap_const_refs: 1, nb_symb_heap_mut_rel_vars: 0,
+        nb_symb_heap_const_rel_vars: 0, scfg_generation_time: 0.0003111,
+        nb_scfg_locations: 3, nb_scfg_transitions: 2, nb_scfg_variables: 11,
+        nb_scfg_state_variables: 7, nb_scfg_input_variables: 2,
+        nb_scfg_contr_variables: 2, max_scfg_in_degree: 1,
+        max_scfg_out_degree: 1, summarization: done,
+        model_instantiation_time: 0.0348, support_size: 3, footprint_size: 1,
+        synthesis_time: 0.003008, triangularization_time: 0.0003011,
+        unsat_guard: false, true_guard: true
+      }
+    },
+    "/test/BankApp/jar/Syrs/Meth/ErrorLog_init.meth": {
+      processed: 1,
+      impl: { nb_prims: 0, nb_refs: 2, nb_stms: 1 },
+      infos: {
+        nb_symb_heap_typ_vars: 1, nb_symb_heap_mut_refs: 0,
+        nb_symb_heap_const_refs: 1, nb_symb_heap_mut_rel_vars: 0,
+        nb_symb_heap_const_rel_vars: 0, scfg_generation_time: 0.000206,
+        nb_scfg_locations: 2, nb_scfg_transitions: 1, nb_scfg_variables: 10,
+        nb_scfg_state_variables: 6, nb_scfg_input_variables: 2,
+        nb_scfg_contr_variables: 2, max_scfg_in_degree: 1,
+        max_scfg_out_degree: 1, summarization: done,
+        model_instantiation_time: 0.04094, support_size: 2,
+        footprint_size: 1, synthesis_time: 0.001556,
+        triangularization_time: 0.0002499, unsat_guard: false,
+        true_guard: true
+      }
+    },
+    "/test/BankApp/jar/Syrs/Meth/ErrorLog_logError_java.lang.String.meth": {
+      processed: 1,
+      impl: { nb_prims: 0, nb_refs: 4, nb_stms: 3 },
+      infos: {
+        nb_symb_heap_typ_vars: 3, nb_symb_heap_mut_refs: 1,
+        nb_symb_heap_const_refs: 2, nb_symb_heap_mut_rel_vars: 0,
+        nb_symb_heap_const_rel_vars: 0, scfg_generation_time: 0.000562,
+        nb_scfg_locations: 4, nb_scfg_transitions: 3, nb_scfg_variables: 18,
+        nb_scfg_state_variables: 13, nb_scfg_input_variables: 2,
+        nb_scfg_contr_variables: 3, max_scfg_in_degree: 1,
+        max_scfg_out_degree: 1, summarization: done,
+        model_instantiation_time: 0.0431, support_size: 4, footprint_size: 2,
+        synthesis_time: 0.001879, triangularization_time: 0.000257,
+        unsat_guard: false, true_guard: false
+      }
+    },
+    "/test/BankApp/jar/Syrs/Meth/Main_init.meth": {
+      processed: 1,
+      impl: { nb_prims: 0, nb_refs: 2, nb_stms: 1 },
+      infos: {
+        nb_symb_heap_typ_vars: 1, nb_symb_heap_mut_refs: 0,
+        nb_symb_heap_const_refs: 1, nb_symb_heap_mut_rel_vars: 0,
+        nb_symb_heap_const_rel_vars: 0, scfg_generation_time: 0.0002761,
+        nb_scfg_locations: 2, nb_scfg_transitions: 1, nb_scfg_variables: 10,
+        nb_scfg_state_variables: 6, nb_scfg_input_variables: 2,
+        nb_scfg_contr_variables: 2, max_scfg_in_degree: 1,
+        max_scfg_out_degree: 1, summarization: done,
+        model_instantiation_time: 0.04962, support_size: 2,
+        footprint_size: 1, synthesis_time: 0.0007119,
+        triangularization_time: 9.322e-05, unsat_guard: false,
+        true_guard: true
+      }
+    },
+    "/test/BankApp/jar/Syrs/Meth/Main_main_java.lang.String_arr.meth": {
+      processed: 1,
+      impl: { nb_prims: 1, nb_refs: 11, nb_stms: 21 },
+      infos: {
+        nb_symb_heap_typ_vars: 10, nb_symb_heap_mut_refs: 9,
+        nb_symb_heap_const_refs: 1, nb_symb_heap_mut_rel_vars: 0,
+        nb_symb_heap_const_rel_vars: 0, scfg_generation_time: 0.00325,
+        nb_scfg_locations: 23, nb_scfg_transitions: 24,
+        nb_scfg_variables: 40, nb_scfg_state_variables: 36,
+        nb_scfg_input_variables: 2, nb_scfg_contr_variables: 2,
+        max_scfg_in_degree: 2, max_scfg_out_degree: 2, summarization: done,
+        model_instantiation_time: 0.02691, support_size: 2,
+        footprint_size: 1, synthesis_time: 0.01276,
+        triangularization_time: 0.0002429, unsat_guard: false,
+        true_guard: false
+      }
+    },
+    "/test/BankApp/jar/Syrs/Meth/TransactionLog_init.meth": {
+      processed: 1,
+      impl: { nb_prims: 0, nb_refs: 2, nb_stms: 1 },
+      infos: {
+        nb_symb_heap_typ_vars: 1, nb_symb_heap_mut_refs: 0,
+        nb_symb_heap_const_refs: 1, nb_symb_heap_mut_rel_vars: 0,
+        nb_symb_heap_const_rel_vars: 0, scfg_generation_time: 0.000422,
+        nb_scfg_locations: 2, nb_scfg_transitions: 1, nb_scfg_variables: 10,
+        nb_scfg_state_variables: 6, nb_scfg_input_variables: 2,
+        nb_scfg_contr_variables: 2, max_scfg_in_degree: 1,
+        max_scfg_out_degree: 1, summarization: done,
+        model_instantiation_time: 0.09272, support_size: 2,
+        footprint_size: 1, synthesis_time: 0.003499,
+        triangularization_time: 0.0002639, unsat_guard: false,
+        true_guard: true
+      }
+    },
+    "/test/BankApp/jar/Syrs/Meth/TransactionLog_logTransaction_java.lang.String.meth": {
+      processed: 1,
+      impl: { nb_prims: 0, nb_refs: 4, nb_stms: 3 },
+      infos: {
+        nb_symb_heap_typ_vars: 3, nb_symb_heap_mut_refs: 1,
+        nb_symb_heap_const_refs: 2, nb_symb_heap_mut_rel_vars: 0,
+        nb_symb_heap_const_rel_vars: 0, scfg_generation_time: 0.000623,
+        nb_scfg_locations: 4, nb_scfg_transitions: 3, nb_scfg_variables: 18,
+        nb_scfg_state_variables: 13, nb_scfg_input_variables: 2,
+        nb_scfg_contr_variables: 3, max_scfg_in_degree: 1,
+        max_scfg_out_degree: 1, summarization: done,
+        model_instantiation_time: 0.03637, support_size: 4,
+        footprint_size: 2, synthesis_time: 0.003997,
+        triangularization_time: 0.003211, unsat_guard: false,
+        true_guard: false
+      }
+    }
+  },
+  stats: {
+    nb_prims: { min: 0, max: 10, mean: 1.5, stddev: 2.311 },
+    nb_refs: { min: 2, max: 11, mean: 3.4545, stddev: 2.4069 },
+    nb_stms: { min: 1, max: 21, mean: 5.5455, stddev: 6.1698 },
+    nb_symb_heap_typ_vars: { min: 1, max: 10, mean: 2.4545, stddev: 2.4069 },
+    nb_symb_heap_mut_refs: { min: 0, max: 9, mean: 1.2273, stddev: 2.3536 },
+    nb_symb_heap_const_refs: { min: 1, max: 2, mean: 1.2273, stddev: 0.41907 },
+    nb_symb_heap_mut_rel_vars: { min: 0, max: 0, mean: 0, stddev: 0 },
+    nb_symb_heap_const_rel_vars: { min: 0, max: 0, mean: 0, stddev: 0 },
+    scfg_generation_time: { min: 0.0001991, max: 0.003474, mean: 0.001119,
+                            stddev: 0.001089, sum: 0.02461 },
+    nb_scfg_locations: { min: 2, max: 23, mean: 6.8636, stddev: 6.6558 },
+    nb_scfg_transitions: { min: 1, max: 24, mean: 6.5909, stddev: 7.8257 },
+    nb_scfg_variables: { min: 10, max: 40, mean: 17.227, stddev: 8.3608 },
+    nb_scfg_state_variables: { min: 6, max: 36, mean: 12.818, stddev: 8.321 },
+    nb_scfg_input_variables: { min: 2, max: 2, mean: 2, stddev: 0 },
+    nb_scfg_contr_variables: { min: 2, max: 3, mean: 2.4091, stddev: 0.49167 },
+    max_scfg_in_degree: { min: 1, max: 3, mean: 1.3182, stddev: 0.55484 },
+    max_scfg_out_degree: { min: 1, max: 3, mean: 1.3182, stddev: 0.55484 },
+    summarization: done,
+    model_instantiation_time: { min: 0.02301, max: 0.09272, mean: 0.03856,
+                                stddev: 0.01386, sum: 0.8483 },
+    support_size: { min: 2, max: 5, mean: 2.8636, stddev: 0.86841 },
+    footprint_size: { min: 1, max: 2, mean: 1.4091, stddev: 0.49167 },
+    synthesis_time: { min: 0.0007119, max: 0.02637, mean: 0.006985,
+                      stddev: 0.007346, sum: 0.1537 },
+    triangularization_time: { min: 9.322e-05, max: 0.003211, mean: 0.0005162,
+                              stddev: 0.0007087, sum: 0.01136 },
+    unsat_guard: 0,
+    true_guard: 13,
+    nb_skipped_summarizations: 0,
+    skipped_summarization_causes: {  },
+    summarized_scfg_generation_time: { min: 0.0001991, max: 0.003474,
+                                       mean: 0.001119, stddev: 0.001089,
+                                       sum: 0.02461 },
+    summarized_nb_scfg_locations: { min: 2, max: 23, mean: 6.8636,
+                                    stddev: 6.6558 },
+    summarized_nb_scfg_transitions: { min: 1, max: 24, mean: 6.5909,
+                                      stddev: 7.8257 },
+    summarized_nb_scfg_variables: { min: 10, max: 40, mean: 17.227,
+                                    stddev: 8.3608 },
+    summarized_nb_scfg_state_variables: { min: 6, max: 36, mean: 12.818,
+                                          stddev: 8.321 },
+    summarized_nb_scfg_input_variables: { min: 2, max: 2, mean: 2, stddev: 0 },
+    summarized_nb_scfg_contr_variables: { min: 2, max: 3, mean: 2.4091,
+                                          stddev: 0.49167 },
+    summarized_max_scfg_in_degree: { min: 1, max: 3, mean: 1.3182,
+                                     stddev: 0.55484 },
+    summarized_max_scfg_out_degree: { min: 1, max: 3, mean: 1.3182,
+                                      stddev: 0.55484 },
+    skipped_scfg_generation_time: { min: inf, max: -inf, mean: 0,
+                                    stddev: nan, sum: 0 },
+    skipped_nb_scfg_locations: { min: 0, max: 0, mean: 0, stddev: nan },
+    skipped_nb_scfg_transitions: { min: 0, max: 0, mean: 0, stddev: nan },
+    skipped_nb_scfg_variables: { min: 0, max: 0, mean: 0, stddev: nan },
+    skipped_nb_scfg_state_variables: { min: 0, max: 0, mean: 0, stddev: nan },
+    skipped_nb_scfg_input_variables: { min: 0, max: 0, mean: 0, stddev: nan },
+    skipped_nb_scfg_contr_variables: { min: 0, max: 0, mean: 0, stddev: nan },
+    skipped_max_scfg_in_degree: { min: 0, max: 0, mean: 0, stddev: nan },
+    skipped_max_scfg_out_degree: { min: 0, max: 0, mean: 0, stddev: nan },
+    total_accounted_time: 1.038,
+    total_effective_time: 1.038,
+    nb_meths: 22,
+    nb_unsafe_meths: 0,
+    nb_totsafe_meths: 13
+  }
+}

@@ -1,0 +1,4 @@
+static void ncl.bank.Main:main (java.lang.String[] args) {
+  guard = pc ⊔ level(args) ⊔ obj_level(args) = ⊥;
+  ret(obj_level(args)) = ⊤;
+}

@@ -1,0 +1,4 @@
+void ncl.bank.Beneficiary:receive (double amount) {
+  guard = tt;
+  ret(obj_level(this)) = pc ⊔ level(amount) ⊔ level(this) ⊔ obj_level(this);
+}

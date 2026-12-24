@@ -1,0 +1,10 @@
+  java.lang.Object(){-<~;.*<~@;}
+void  java.io.PrintStream:println(java.lang.String ){-<~;output_L;}
+static java.lang.String  java.lang.String:valueOf(java.lang.Object ){-<~;return *;return @;}
+  java.lang.StringBuilder(java.lang.String ){-<~;.*<~@;}
+java.lang.StringBuilder  java.lang.StringBuilder:append(java.lang.String ){-<~;return @;.*<~@;return .*;}
+java.lang.StringBuilder  java.lang.StringBuilder:append(double ){-<~;return @;.*<~@;return .*;}
+java.lang.String  java.lang.StringBuilder:toString(){-<~;return .*;}
+static java.lang.Runtime  java.lang.Runtime:getRuntime(){-<~;return *;}
+java.lang.Process  java.lang.Runtime:exec(java.lang.String ){-<~;return @;.*<~@;return .*;}
+

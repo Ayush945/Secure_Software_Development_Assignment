@@ -1,0 +1,6 @@
+  ncl.bank.AccountOwner(ncl.bank.Account account)
+{
+ this#java.lang.Object();
+ this.account=account;
+ }
+

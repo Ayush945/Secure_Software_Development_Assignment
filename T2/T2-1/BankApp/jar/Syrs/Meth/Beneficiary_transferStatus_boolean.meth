@@ -1,0 +1,6 @@
+void  ncl.bank.Beneficiary:transferStatus(boolean success)
+{
+ this.lastTransferStatus=success;
+ return;
+ }
+

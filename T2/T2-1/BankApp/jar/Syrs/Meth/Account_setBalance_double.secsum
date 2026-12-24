@@ -1,0 +1,4 @@
+void ncl.bank.Account:setBalance (double newBalance) {
+  guard = tt;
+  ret(obj_level(this)) = pc ⊔ level(newBalance) ⊔ obj_level(this);
+}

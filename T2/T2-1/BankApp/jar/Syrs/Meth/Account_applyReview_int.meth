@@ -1,0 +1,7 @@
+int  ncl.bank.Account:applyReview(int reviewCount)
+{
+int $stack2;
+   $stack2=(reviewCount+1);
+ return  $stack2;
+ }
+

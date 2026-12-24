@@ -1,0 +1,31 @@
+void  ncl.bank.Account:performAccountReview(int reviewCount0)
+{
+int reviewCount1;
+  byte $stack3;
+  double $stack2;
+  byte $stack9;
+  double $stack8;
+  double $stack5;
+  double $stack4;
+  ncl.bank.ErrorLog $stack10;
+  double $stack7;
+  double $stack6;
+   goto label1;
+ label2:$stack4=this.balance;
+ $stack5=($stack4-100.0);
+ this.balance=$stack5;
+ label1:$stack2=this.balance;
+ $stack3=($stack2 cmpl 5000.0);
+ if ($stack3>0) goto label2;
+ label3:reviewCount1 = this#ncl.bank.Account:applyReview(reviewCount0);
+ $stack7=(double) reviewCount1;
+ $stack6=this.balance;
+ $stack8=($stack6/1000.0);
+ $stack9=($stack7 cmpl $stack8);
+ if ($stack9<=0) goto label5;
+ label4:$stack10=new ncl.bank.ErrorLog;
+ $stack10#ncl.bank.ErrorLog();
+ $stack10.logError("Account requires review");
+ label5:return;
+ }
+

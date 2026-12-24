@@ -1,0 +1,7 @@
+boolean  ncl.bank.Beneficiary:getTransferStatus()
+{
+boolean $stack1;
+   $stack1=this.lastTransferStatus;
+ return  $stack1;
+ }
+

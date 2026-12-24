@@ -1,0 +1,5 @@
+  ncl.bank.TransactionLog()
+{
+ this#java.lang.Object();
+ }
+

@@ -1,0 +1,6 @@
+void  ncl.bank.Account:setBalance(double newBalance)
+{
+ this.balance=newBalance;
+ return;
+ }
+

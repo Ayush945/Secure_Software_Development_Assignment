@@ -1,0 +1,4 @@
+void ncl.bank.Beneficiary:transferStatus (boolean success) {
+  guard = tt;
+  ret(obj_level(this)) = pc ⊔ level(success) ⊔ obj_level(this);
+}

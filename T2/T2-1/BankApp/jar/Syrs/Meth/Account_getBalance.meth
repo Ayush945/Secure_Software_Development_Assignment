@@ -1,0 +1,7 @@
+double  ncl.bank.Account:getBalance()
+{
+double $stack1;
+   $stack1=this.balance;
+ return  $stack1;
+ }
+

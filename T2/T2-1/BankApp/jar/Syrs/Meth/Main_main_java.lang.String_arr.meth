@@ -1,0 +1,35 @@
+static void  ncl.bank.Main:main(java.lang.String[] args)
+{
+ncl.bank.AccountOwner owner;
+  ncl.bank.AuditExporter exporter;
+  ncl.bank.Beneficiary beneficiary;
+  int $stack9;
+  ncl.bank.AuditExporter $stack8;
+  ncl.bank.Account $stack5;
+  java.lang.String $stack10;
+  ncl.bank.Account account;
+  ncl.bank.Beneficiary $stack7;
+  ncl.bank.AccountOwner $stack6;
+   $stack5=new ncl.bank.Account;
+ $stack5#ncl.bank.Account();
+ account=$stack5;
+ $stack5.deposit(100.0);
+ $stack6=new ncl.bank.AccountOwner;
+ $stack6#ncl.bank.AccountOwner($stack5);
+ owner=$stack6;
+ $stack7=new ncl.bank.Beneficiary;
+ $stack7#ncl.bank.Beneficiary();
+ beneficiary=$stack7;
+ $stack6.payBeneficiary($stack7,150.0);
+ $stack8=new ncl.bank.AuditExporter;
+ $stack8#ncl.bank.AuditExporter();
+ exporter=$stack8;
+ $stack9=#args;
+ if ($stack9<=0) goto label1;
+ label2:$stack10=args[0];
+ goto label3;
+ label1:$stack10="audit.txt";
+ label3:$stack8.export($stack10);
+ return;
+ }
+

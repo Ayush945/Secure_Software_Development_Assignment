@@ -1,0 +1,4 @@
+void ncl.bank.Account:logTransaction (boolean isDeposit) {
+  guard = pc ⊔ level(isDeposit) ⊔ level(this) ⊔ obj_level(this) = ⊥;
+  ret(obj_level(this)) = ⊥;
+}

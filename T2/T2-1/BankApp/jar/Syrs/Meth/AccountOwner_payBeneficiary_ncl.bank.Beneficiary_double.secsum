@@ -1,0 +1,6 @@
+void ncl.bank.AccountOwner:payBeneficiary (ncl.bank.Beneficiary b,
+                                           double amount) {
+  guard = pc ⊔ level(amount) ⊔ level(this) ⊔ obj_level(this) = ⊥;
+  ret(obj_level(b)) = level(b) ⊔ obj_level(b);
+  ret(obj_level(this)) = ⊥;
+}

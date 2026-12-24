@@ -1,0 +1,27 @@
+void  ncl.bank.Account:logTransaction(boolean isDeposit)
+{
+ncl.bank.TransactionLog $stack3;
+  java.lang.String t;
+  java.lang.String $stack9;
+  java.lang.StringBuilder $stack8;
+  java.lang.StringBuilder $stack5;
+  java.lang.String $stack4;
+  java.lang.StringBuilder $stack7;
+  double $stack6;
+   if (isDeposit==0) goto label1;
+ label2:t="Deposit";
+ goto label3;
+ label1:t="Withdrawal";
+ label3:$stack3=new ncl.bank.TransactionLog;
+ $stack3#ncl.bank.TransactionLog();
+ $stack5=new java.lang.StringBuilder;
+ $stack4 = java.lang.String.valueOf((java.lang.Object)t);
+ $stack5#java.lang.StringBuilder($stack4);
+ $stack7 = $stack5.append(" completed. New balance=");
+ $stack6=this.balance;
+ $stack8 = $stack7.append($stack6);
+ $stack9 = $stack8.toString();
+ $stack3.logTransaction($stack9);
+ return;
+ }
+
