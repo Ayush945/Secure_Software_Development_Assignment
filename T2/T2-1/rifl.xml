@@ -2,17 +2,36 @@
 <!DOCTYPE riflspec SYSTEM "rifl-JavaBytecode-1.1.dtd">
 <riflspec>
   <interfacespec>
+    <assignable handle="secretData">
+      <source>
+        <field class="ncl.bank.Account" name="balance"/>
+      </source>
+      <source>
+        <parameter class="ncl.bank.Main;" method="main(java.lang.String[];)V" parameter="1"/>
+      </source>
+    </assignable>
+
+    <assignable handle="publicSinks">
+      <sink>
+        <parameter class="java.io.PrintStream;" method="println(java.lang.String;)V" parameter="1"/>
+      </sink>
+      <sink>
+        <parameter class="java.lang.Runtime;" method="exec(java.lang.String;)Ljava.lang.Process;" parameter="1"/>
+      </sink>
+    </assignable>
   </interfacespec>
+
   <domains>
-<domain name="high"/>
-<domain name="low"/>
-</domains>
+    <domain name="high"/>
+    <domain name="low"/>
+  </domains>
+
   <flowrelation>
-  <flow from="low" to="high"/>
-</flowrelation>
+    <flow from="low" to="high"/>
+  </flowrelation>
+
   <domainassignment>
-    <assign domain="high" handle="h"/>
-    <assign domain="low" handle="l"/>
+    <assign domain="high" handle="secretData"/>
+    <assign domain="low" handle="publicSinks"/>
   </domainassignment>
 </riflspec>
-

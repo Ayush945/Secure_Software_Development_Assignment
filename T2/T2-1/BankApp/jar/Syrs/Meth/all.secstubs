@@ -7,4 +7,6 @@ java.lang.StringBuilder  java.lang.StringBuilder:append(double ){-<~;return @;.*
 java.lang.String  java.lang.StringBuilder:toString(){-<~;return .*;}
 static java.lang.Runtime  java.lang.Runtime:getRuntime(){-<~;return *;}
 java.lang.Process  java.lang.Runtime:exec(java.lang.String ){-<~;return @;.*<~@;return .*;}
+static void dummyClass:lowSink(java.lang.String){-<~; output_L;}
+static void dummyClass:highSource(double){-<~; @<~%(*)}
 

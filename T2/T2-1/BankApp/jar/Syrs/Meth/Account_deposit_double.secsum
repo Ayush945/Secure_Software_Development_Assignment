@@ -1,4 +1,4 @@
 void ncl.bank.Account:deposit (double amount) {
-  guard = pc ⊔ level(amount) ⊔ level(this) ⊔ obj_level(this) = ⊥;
+  guard = ff;
   ret(obj_level(this)) = ⊥;
 }

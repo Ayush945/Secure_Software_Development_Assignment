@@ -1,4 +1,4 @@
 void ncl.bank.Account:performAccountReview (int reviewCount0) {
-  guard = pc ⊔ level(reviewCount0) ⊔ level(this) ⊔ obj_level(this) = ⊥;
+  guard = ff;
   ret(obj_level(this)) = ⊥;
 }

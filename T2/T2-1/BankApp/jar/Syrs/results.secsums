@@ -1,3 +1,11 @@
+static void dummyClass:highSource (double a0) {
+  p0: dummyClass (a0) -> level;
+  guard = tt;
+}
+static void dummyClass:lowSink (java.lang.String a0) {
+  guard = pc ⊑ ⊥ ∧ level(a0) ⊔ obj_level(a0) ⊑ ⊥;
+  ret(obj_level(a0)) = obj_level(a0);
+}
 static java.lang.Runtime java.lang.Runtime:getRuntime () {
   guard = tt;
   ret(level()) = pc;
@@ -10,8 +18,8 @@ static java.lang.String java.lang.String:valueOf (java.lang.Object a0) {
   ret(obj_level(a0)) = obj_level(a0);
 }
 static void ncl.bank.Main:main (java.lang.String[] args) {
-  guard = pc ⊔ level(args) ⊔ obj_level(args) = ⊥;
-  ret(obj_level(args)) = ⊤;
+  guard = ff;
+  ret(obj_level(args)) = ⊥;
 }
 void java.io.PrintStream:println (java.lang.String a0) {
   guard = pc ⊑ ⊥ ∧ level(a0) ⊔ level(this) ⊔ obj_level(a0) ⊔ obj_level(this) ⊑ ⊥;
@@ -43,20 +51,20 @@ int ncl.bank.Account:applyReview (int reviewCount) {
   ret(obj_level(this)) = obj_level(this);
 }
 void ncl.bank.Account:deposit (double amount) {
-  guard = pc ⊔ level(amount) ⊔ level(this) ⊔ obj_level(this) = ⊥;
+  guard = ff;
   ret(obj_level(this)) = ⊥;
 }
 double ncl.bank.Account:getBalance () {
-  guard = tt;
-  ret(level()) = pc ⊔ level(this) ⊔ obj_level(this);
+  guard = pc = ⊥;
+  ret(level()) = ⊤;
   ret(obj_level(this)) = obj_level(this);
 }
 void ncl.bank.Account:logTransaction (boolean isDeposit) {
-  guard = pc ⊔ level(isDeposit) ⊔ level(this) ⊔ obj_level(this) = ⊥;
+  guard = ff;
   ret(obj_level(this)) = ⊥;
 }
 void ncl.bank.Account:performAccountReview (int reviewCount0) {
-  guard = pc ⊔ level(reviewCount0) ⊔ level(this) ⊔ obj_level(this) = ⊥;
+  guard = ff;
   ret(obj_level(this)) = ⊥;
 }
 void ncl.bank.Account:setBalance (double newBalance) {
@@ -64,14 +72,14 @@ void ncl.bank.Account:setBalance (double newBalance) {
   ret(obj_level(this)) = pc ⊔ level(newBalance) ⊔ obj_level(this);
 }
 boolean ncl.bank.Account:withdraw (double amount) {
-  guard = pc ⊔ level(amount) ⊔ level(this) ⊔ obj_level(this) = ⊥;
+  guard = ff;
   ret(level()) = ⊥;
   ret(obj_level(this)) = ⊥;
 }
 void ncl.bank.AccountOwner:payBeneficiary (ncl.bank.Beneficiary b,
                                            double amount) {
-  guard = pc ⊔ level(amount) ⊔ level(this) ⊔ obj_level(this) = ⊥;
-  ret(obj_level(b)) = level(b) ⊔ obj_level(b);
+  guard = ff;
+  ret(obj_level(b)) = ⊥;
   ret(obj_level(this)) = ⊥;
 }
 void ncl.bank.AuditExporter:export (java.lang.String filename) {

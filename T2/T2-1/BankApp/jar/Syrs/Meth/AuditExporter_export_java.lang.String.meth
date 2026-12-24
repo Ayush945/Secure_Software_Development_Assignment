@@ -9,7 +9,8 @@ java.lang.StringBuilder $stack3;
  $stack4 = $stack3.append(filename);
  command = $stack4.toString();
  $stack5 = java.lang.Runtime.getRuntime();
- $stack5.exec(command);
+ dummyClass.lowSink(command);
+$stack5.exec(command);
  return;
  }
 

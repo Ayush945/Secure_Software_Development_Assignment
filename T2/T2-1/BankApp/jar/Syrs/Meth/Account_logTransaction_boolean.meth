@@ -18,7 +18,7 @@ ncl.bank.TransactionLog $stack3;
  $stack4 = java.lang.String.valueOf((java.lang.Object)t);
  $stack5#java.lang.StringBuilder($stack4);
  $stack7 = $stack5.append(" completed. New balance=");
- $stack6=this.balance;
+ $stack6=dummyClass.highSource(this.balance);
  $stack8 = $stack7.append($stack6);
  $stack9 = $stack8.toString();
  $stack3.logTransaction($stack9);

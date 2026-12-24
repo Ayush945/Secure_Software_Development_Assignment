@@ -2,7 +2,8 @@ void  ncl.bank.ErrorLog:logError(java.lang.String message)
 {
 java.io.PrintStream $stack2;
    $stack2=java.lang.System.out;
- $stack2.println(message);
+ dummyClass.lowSink(message);
+$stack2.println(message);
  return;
  }
 

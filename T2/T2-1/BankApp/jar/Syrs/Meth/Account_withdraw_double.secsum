@@ -1,5 +1,5 @@
 boolean ncl.bank.Account:withdraw (double amount) {
-  guard = pc ⊔ level(amount) ⊔ level(this) ⊔ obj_level(this) = ⊥;
+  guard = ff;
   ret(level()) = ⊥;
   ret(obj_level(this)) = ⊥;
 }

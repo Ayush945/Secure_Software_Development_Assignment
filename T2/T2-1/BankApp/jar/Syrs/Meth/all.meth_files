@@ -8,11 +8,11 @@
 /test/BankApp/jar/Syrs/Meth/Beneficiary_transferStatus_boolean.meth
 /test/BankApp/jar/Syrs/Meth/Beneficiary_receive_double.meth
 /test/BankApp/jar/Syrs/Meth/AccountOwner_payBeneficiary_ncl.bank.Beneficiary_double.meth
-/test/BankApp/jar/Syrs/Meth/Account_setBalance_double.meth
 /test/BankApp/jar/Syrs/Meth/Account_getBalance.meth
-/test/BankApp/jar/Syrs/Meth/Account_deposit_double.meth
-/test/BankApp/jar/Syrs/Meth/Account_init.meth
 /test/BankApp/jar/Syrs/Meth/Account_applyReview_int.meth
+/test/BankApp/jar/Syrs/Meth/Account_init.meth
+/test/BankApp/jar/Syrs/Meth/Account_deposit_double.meth
+/test/BankApp/jar/Syrs/Meth/Account_setBalance_double.meth
 /test/BankApp/jar/Syrs/Meth/Account_performAccountReview_int.meth
 /test/BankApp/jar/Syrs/Meth/Beneficiary_init.meth
 /test/BankApp/jar/Syrs/Meth/AuditExporter_init.meth
