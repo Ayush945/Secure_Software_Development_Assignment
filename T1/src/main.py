@@ -14,9 +14,9 @@ from sqlalchemy.exc import IntegrityError
 from werkzeug.exceptions import HTTPException
 
 import ticketing
-from auth import current_session
+from auth import current_session, require_role, owned_event
 from database import init_db
-from schemas import LoginRequest, RegisterRequest
+from schemas import LoginRequest, RegisterRequest, CreateEventRequest
 from security import DUMMY_HASH, hash_password, verify_password
 
 def create_app(database_url: str = "sqlite:///tickets.db") -> Flask:
@@ -112,11 +112,40 @@ def register_routes(app: Flask) -> None:
 
     @app.post("/events")
     def create_event():
-        return not_implemented()
+        """tm.Process.Event_Management
+        tm.Flow.create_event_request
+        tm.Flow.event_token_check
+        tm.Flow.event_data_write
+        """
+        with app.extensions["db"]() as db:
+            session = current_session(db)
+            require_role(session, "organizer")
+            data = CreateEventRequest.model_validate(request.get_json(silent=True))
+            event = ticketing.Event(
+                **data.model_dump(),
+                seats_left=data.seating_capacity,
+                published=False,
+                organizer=session.user,
+            )
+            db.add(event)
+            db.commit()
+            return jsonify(event.to_dict()), 201
+        
 
     @app.post("/events/<int:event_id>/publish")
     def publish_event(event_id: int):
-        return not_implemented()
+        """tm.Process.Event_Management
+        tm.Flow.publish_event_request
+        tm.Flow.event_token_check
+        tm.Flow.event_query
+        tm.Flow.event_data_write
+        """
+        with app.extensions["db"]() as db:
+            session = current_session(db)
+            event = owned_event(db, event_id, session)
+            event.published = True
+            db.commit()
+            return jsonify(event.to_dict()), 200
 
     @app.post("/events/<int:event_id>/promo-codes")
     def add_promo_code(event_id: int):

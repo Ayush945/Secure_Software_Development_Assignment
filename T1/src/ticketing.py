@@ -111,7 +111,21 @@ class Event(Base):
     organizer: Mapped[User] = relationship()
 
     def reserve_seat(self) -> bool: ...
-
+    
+    def to_dict(self) -> dict:
+        """The event object described in API.md."""
+        return {
+            "id": self.id,
+            "title": self.title,
+            "description": self.description,
+            "date": self.date.isoformat(),
+            "location": self.location,
+            "seating_capacity": self.seating_capacity,
+            "seats_left": self.seats_left,
+            "price": self.price,
+            "published": self.published,
+            "organizer": self.organizer.username,
+        }
 
 class Ticket(Base):
     """tm.Store.Tickets"""
