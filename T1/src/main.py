@@ -77,13 +77,16 @@ def register_error_handlers(app: Flask) -> None:
         fields = sorted({str(e["loc"][0]) for e in error.errors() if e["loc"]})
         return jsonify(error="Invalid input: " + (", ".join(fields) or "body")), 400
 
-
     @app.errorhandler(HTTPException)
     def http_error(error: HTTPException):
         # 401, 404 and so on as JSON instead of Flask's HTML pages.
         if error.code in (401, 403, 404, 429):
             audit("refused", status=error.code, method=request.method, path=request.path)
         return jsonify(error=error.description), error.code
+
+    @app.errorhandler(OverflowError)
+    def number_too_large(error: OverflowError):
+        return jsonify(error="Not found"), 404
 
 
 def register_routes(app: Flask) -> None:

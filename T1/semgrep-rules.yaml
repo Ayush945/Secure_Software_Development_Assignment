@@ -1,0 +1,261 @@
+rules:
+  - id: 260463010_API_CWE-307
+    languages: [python]
+    severity: ERROR
+    message: "Login endpoint has no @rate_limiting decorator."
+    metadata:
+      CWE: "CWE-307"
+      student_id: "260463010"
+    patterns:
+      - pattern-either:
+          - pattern: |
+              @$APP.post($PATH)
+              def $F(...):
+                  ...
+          - pattern: |
+              @$APP.route($PATH, methods=[..., "POST", ...])
+              def $F(...):
+                  ...
+      - metavariable-regex:
+          metavariable: $PATH
+          regex: '.*/login/?.$'
+      - pattern-not: |
+          @rate_limiting
+          def $F(...):
+              ...
+      - pattern-not: |
+          @rate_limiting(...)
+          def $F(...):
+              ...
+      - focus-metavariable: $F
+  - id: 260463010_API_CWE-639
+    languages: [python]
+    severity: ERROR
+    message: "Event is read by ID with no ownership check."
+    metadata:
+      CWE: "CWE-639"
+      student_id: "260463010"
+    patterns:
+      - patterns:
+          - pattern-either:
+              - pattern-inside: |
+                  @$APP.get($PATH)
+                  def $F(..., $ID, ...):
+                      ...
+              - pattern-inside: |
+                  @$APP.route($PATH, methods=[..., "GET", ...])
+                  def $F(..., $ID, ...):
+                      ...
+          - metavariable-regex:
+              metavariable: $PATH
+              regex: '.*/events/<(int:)?\w+>/?.$'
+      - pattern-either:
+          - pattern: $DB.get($MODEL, $ID)
+          - pattern: $MODEL.query.get($ID)
+          - pattern: $MODEL.query.get_or_404($ID)
+          - pattern: $MODEL.query.filter_by(id=$ID)
+      - pattern-not-inside: |
+          def $G(...):
+              ...
+              <... $E.organizer_id == $S.user_id ...>
+              ...
+      - pattern-not-inside: |
+          def $G(...):
+              ...
+              $X = <... $E.organizer_id == $S.user_id ...>
+              ...
+      - pattern-not-inside: |
+          def $G(...):
+              ...
+              <... $E.organizer_id != $S.user_id ...>
+              ...
+      - pattern-not-inside: |
+          def $G(...):
+              ...
+              $X = <... $E.organizer_id != $S.user_id ...>
+              ...
+      - pattern-not-inside: |
+          def $G(...):
+              ...
+              <... $E.owner_id == $S.user_id ...>
+              ...
+      - pattern-not-inside: |
+          def $G(...):
+              ...
+              $X = <... $E.owner_id == $S.user_id ...>
+              ...
+      - pattern-not-inside: |
+          def $G(...):
+              ...
+              <... $E.owner_id != $S.user_id ...>
+              ...
+      - pattern-not-inside: |
+          def $G(...):
+              ...
+              $X = <... $E.owner_id != $S.user_id ...>
+              ...
+      - pattern-not-inside: |
+          def $G(...):
+              ...
+              <... owned_event(...) ...>
+              ...
+  - id: 260463010_API_CWE-862
+    languages: [python]
+    severity: ERROR
+    message: "POST /events has no @admin_required decorator."
+    metadata:
+      CWE: "CWE-862"
+      student_id: "260463010"
+    patterns:
+      - pattern-either:
+          - pattern: |
+              @$APP.post($PATH)
+              def $F(...):
+                  ...
+          - pattern: |
+              @$APP.route($PATH, methods=[..., "POST", ...])
+              def $F(...):
+                  ...
+      - metavariable-regex:
+          metavariable: $PATH
+          regex: '.*/events/?.$'
+      - pattern-not: |
+          @admin_required
+          def $F(...):
+              ...
+      - pattern-not: |
+          @admin_required(...)
+          def $F(...):
+              ...
+      - focus-metavariable: $F
+  - id: 260463010_Body_CWE-94_login
+    languages: [python]
+    severity: ERROR
+    message: "Request data reaches eval() in login."
+    metadata:
+      CWE: "CWE-94"
+      student_id: "260463010"
+    mode: taint
+    pattern-sources:
+      - patterns:
+          - pattern-either:
+              - pattern-inside: |
+                  @$APP.post($PATH)
+                  def $F(...):
+                      ...
+              - pattern-inside: |
+                  @$APP.route($PATH, methods=[..., "POST", ...])
+                  def $F(...):
+                      ...
+          - metavariable-regex:
+              metavariable: $PATH
+              regex: '.*/login/?.$'
+          - pattern: request.form
+      - patterns:
+          - pattern-either:
+              - pattern-inside: |
+                  @$APP.post($PATH)
+                  def $F(...):
+                      ...
+              - pattern-inside: |
+                  @$APP.route($PATH, methods=[..., "POST", ...])
+                  def $F(...):
+                      ...
+          - metavariable-regex:
+              metavariable: $PATH
+              regex: '.*/login/?.$'
+          - pattern: request.get_json(...)
+    pattern-sinks:
+      - patterns:
+          - pattern-either:
+              - pattern-inside: |
+                  @$APP.post($PATH)
+                  def $F(...):
+                      ...
+              - pattern-inside: |
+                  @$APP.route($PATH, methods=[..., "POST", ...])
+                  def $F(...):
+                      ...
+          - metavariable-regex:
+              metavariable: $PATH
+              regex: '.*/login/?.$'
+          - pattern: eval($X, ...)
+          - focus-metavariable: $X
+  - id: 260463010_Body_CWE-89
+    languages: [python]
+    severity: ERROR
+    message: "ticket_id is put into the text of a query given to execute()."
+    metadata:
+      CWE: "CWE-89"
+      student_id: "260463010"
+    mode: taint
+    pattern-sources:
+      - patterns:
+          - pattern-either:
+              - pattern-inside: |
+                  @$APP.get($PATH)
+                  def $F(..., ticket_id, ...):
+                      ...
+              - pattern-inside: |
+                  @$APP.route($PATH, methods=[..., "GET", ...])
+                  def $F(..., ticket_id, ...):
+                      ...
+          - metavariable-regex:
+              metavariable: $PATH
+              regex: '.*/tickets/<(\w+:)?ticket_id>/?.$'
+          - pattern: ticket_id
+    pattern-sinks:
+      - patterns:
+          - pattern-either:
+              - pattern-inside: |
+                  @$APP.get($PATH)
+                  def $F(...):
+                      ...
+              - pattern-inside: |
+                  @$APP.route($PATH, methods=[..., "GET", ...])
+                  def $F(...):
+                      ...
+          - metavariable-regex:
+              metavariable: $PATH
+              regex: '.*/tickets/<(\w+:)?ticket_id>/?.$'
+          - pattern: $DB.execute($QUERY, ...)
+          - focus-metavariable: $QUERY
+  - id: 260463010_Body_CWE-94_register
+    languages: [python]
+    severity: ERROR
+    message: "Data from input() reaches eval() in register."
+    metadata:
+      CWE: "CWE-94"
+      student_id: "260463010"
+    mode: taint
+    pattern-sources:
+      - patterns:
+          - pattern-either:
+              - pattern-inside: |
+                  @$APP.post($PATH)
+                  def $F(...):
+                      ...
+              - pattern-inside: |
+                  @$APP.route($PATH, methods=[..., "POST", ...])
+                  def $F(...):
+                      ...
+          - metavariable-regex:
+              metavariable: $PATH
+              regex: '.*/register/?.$'
+          - pattern: input(...)
+    pattern-sinks:
+      - patterns:
+          - pattern-either:
+              - pattern-inside: |
+                  @$APP.post($PATH)
+                  def $F(...):
+                      ...
+              - pattern-inside: |
+                  @$APP.route($PATH, methods=[..., "POST", ...])
+                  def $F(...):
+                      ...
+          - metavariable-regex:
+              metavariable: $PATH
+              regex: '.*/register/?.$'
+          - pattern: eval($X, ...)
+          - focus-metavariable: $X
