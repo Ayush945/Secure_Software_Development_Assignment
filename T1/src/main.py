@@ -6,11 +6,11 @@ The routes that should be implemented are described in API.md.
 
 from __future__ import annotations
 
-from flask import Flask, jsonify, request
+from flask import Flask, jsonify, request, g
 from pydantic import ValidationError
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
-from werkzeug.exceptions import HTTPException, NotFound, TooManyRequests
+from werkzeug.exceptions import HTTPException, NotFound, TooManyRequests, BadRequest
 
 import ticketing
 from audit import audit

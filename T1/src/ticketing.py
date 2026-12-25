@@ -11,7 +11,7 @@ from datetime import datetime, timedelta
 from decimal import Decimal, ROUND_HALF_UP
 from typing import Any
 
-from sqlalchemy import CheckConstraint, ForeignKey, String, UniqueConstraint, select, update
+from sqlalchemy import CheckConstraint, ForeignKey, String, UniqueConstraint, select, update, delete
 from sqlalchemy.orm import Mapped, mapped_column, object_session, relationship
 
 from database import Base
