@@ -41,8 +41,10 @@ class User(Base):
             raise ValueError("wrong password")
         token = new_token()
         db = object_session(self)
-        db.add(SessionToken(token_hash=hash_token(token), user_id=self.id,
-                            expires_at=datetime.now() + timedelta(hours=2)))
+        now = datetime.now()
+        db.execute(delete(SessionToken).where(SessionToken.expires_at <= now))  # purge
+        db.add(SessionToken(token_hash=hash_token(token), user_id=self.id, role=self.role,
+                            created_at=now, expires_at=now + timedelta(hours=2)))
         db.commit()
         return token
 
@@ -180,7 +182,7 @@ class Event(Base):
         """
         result = object_session(self).execute(
             update(Event)
-            .where(Event.id == self.id, Event.seats_left > 0)
+            .where(Event.id == self.id, Event.published, Event.seats_left > 0)
             .values(seats_left=Event.seats_left - 1))
         return result.rowcount == 1
 
@@ -242,7 +244,9 @@ class Ticket(Base):
             .execution_options(synchronize_session=False))
         if result.rowcount != 1:
             raise NotFound("Ticket not found")
-        db.commit()
+        db.add(TransferRecord(ticket_id=self.id, from_user_id=self.owner_id,
+                              to_user_id=new_owner.id))
+        db.commit()  # new owner and history are saved together, or not at all
         db.refresh(self)
         self.owner = new_owner
 
@@ -257,6 +261,21 @@ class Ticket(Base):
         }
 
 
+class TransferRecord(Base):
+    """tm.Store.Tickets
+
+    Transfer history: who gave which ticket to whom, and when.
+    """
+
+    __tablename__ = "transfer_history"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    ticket_id: Mapped[int] = mapped_column(ForeignKey("tickets.id"))
+    from_user_id: Mapped[int] = mapped_column(ForeignKey("users.id"))
+    to_user_id: Mapped[int] = mapped_column(ForeignKey("users.id"))
+    transferred_at: Mapped[datetime] = mapped_column(default=datetime.now)
+
+
 class SessionToken(Base):
     """tm.Store.Session_Store"""
 
@@ -265,5 +284,7 @@ class SessionToken(Base):
     # Only a hash of the token is stored, never the token itself.
     token_hash: Mapped[str] = mapped_column(String(64), primary_key=True)
     user_id: Mapped[int] = mapped_column(ForeignKey("users.id"))
+    role: Mapped[str] = mapped_column(String(16))
+    created_at: Mapped[datetime]
     expires_at: Mapped[datetime]
     user: Mapped[User] = relationship()

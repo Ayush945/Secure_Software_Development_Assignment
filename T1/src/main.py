@@ -18,7 +18,7 @@ from auth import current_session, optional_session, owned_event, require_role
 from database import init_db
 from schemas import CreateEventRequest, LoginRequest, PromoCodeRequest, PurchaseRequest, RegisterRequest, TransferRequest
 from security import DUMMY_HASH, hash_password, verify_password
-from throttle import LoginThrottle
+from throttle import RateLimiter
 
 
 def create_app(database_url: str = "sqlite:///tickets.db") -> Flask:
@@ -31,7 +31,7 @@ def create_app(database_url: str = "sqlite:///tickets.db") -> Flask:
     app.config["DATABASE_URL"] = database_url
     app.config["MAX_CONTENT_LENGTH"] = 16 * 1024  # bigger request bodies get 413
     app.extensions["db"] = init_db(database_url)
-    app.extensions["throttle"] = LoginThrottle()
+    app.extensions["limiter"] = RateLimiter()
     register_error_handlers(app)
     register_security_headers(app)
     register_routes(app)
@@ -51,6 +51,12 @@ def create_organizer(app: Flask, username: str, email: str, password: str) -> No
         db.commit()
 
 
+def limit(app: Flask, action: str, who, attempts: int, seconds: int = 60) -> None:
+    """Stop with 429 if this user or address is calling an action too often."""
+    if not app.extensions["limiter"].allow((action, who), attempts, seconds):
+        raise TooManyRequests("Too many requests, try again later")
+
+
 def register_security_headers(app: Flask) -> None:
     @app.after_request
     def add_headers(response):
@@ -59,6 +65,8 @@ def register_security_headers(app: Flask) -> None:
         response.headers["Content-Security-Policy"] = "default-src 'none'; frame-ancestors 'none'"
         response.headers["Referrer-Policy"] = "no-referrer"
         response.headers["Cache-Control"] = "no-store"  # keeps tokens out of caches
+        if request.is_secure:  # browsers only accept this over HTTPS
+            response.headers["Strict-Transport-Security"] = "max-age=31536000"
         return response
 
 
@@ -84,6 +92,7 @@ def register_routes(app: Flask) -> None:
         """tm.Process.Authentication
         tm.Flow.attendee_registration_request
         """
+        limit(app, "register", request.remote_addr, 60)
         data = RegisterRequest.model_validate(request.get_json(silent=True))
         with app.extensions["db"]() as db:
             try:
@@ -102,10 +111,11 @@ def register_routes(app: Flask) -> None:
         tm.Flow.credential_query
         """
         data = LoginRequest.model_validate(request.get_json(silent=True))
-        throttle = app.extensions["throttle"]
-        key = (request.remote_addr, data.username)
-        if not throttle.allow(key):
-            raise TooManyRequests("Too many login attempts, try again later")
+        limiter = app.extensions["limiter"]
+        name_key = ("login-user", data.username)
+        address_key = ("login-address", request.remote_addr)
+        limit(app, "login-address", request.remote_addr, 30, 300)
+        limit(app, "login-user", data.username, 5, 300)
         with app.extensions["db"]() as db:
             user = db.scalar(select(ticketing.User).where(
                 ticketing.User.username == data.username))
@@ -114,7 +124,9 @@ def register_routes(app: Flask) -> None:
             else:
                 try:
                     token = user.authenticate(data.password)
-                    throttle.reset(key)
+                    limiter.reset(name_key)
+                    limiter.release(address_key)  # only failures count
+                    g.user_id = user.id
                     audit("login", user=user.username)
                     return jsonify(token=token), 200
                 except ValueError:
@@ -183,6 +195,7 @@ def register_routes(app: Flask) -> None:
         with app.extensions["db"]() as db:
             session = current_session(db)
             event = owned_event(db, event_id, session)
+            limit(app, "promo", session.user_id, 30)
             data = PromoCodeRequest.model_validate(request.get_json(silent=True))
             db.add(ticketing.PromoCode(event_id=event.id, **data.model_dump()))
             try:
@@ -200,7 +213,11 @@ def register_routes(app: Flask) -> None:
         """
         with app.extensions["db"]() as db:
             optional_session(db)
-            events = ticketing.Attendee.browse_events(db, request.args.get("search", ""))
+            limit(app, "search", request.remote_addr, 120)
+            search = request.args.get("search", "")
+            if len(search) > 100:
+                raise BadRequest("Search text is too long")
+            events = ticketing.Attendee.browse_events(db, search)
             return jsonify([e.to_dict() for e in events]), 200
 
     @app.get("/events/<int:event_id>")
@@ -229,6 +246,7 @@ def register_routes(app: Flask) -> None:
         with app.extensions["db"]() as db:
             session = current_session(db)
             require_role(session, "attendee")
+            limit(app, "purchase", session.user_id, 30)
             # The body is optional, but if one is sent it must be valid.
             body = request.get_json(silent=True) if request.get_data() else {}
             data = PurchaseRequest.model_validate(body)
@@ -268,6 +286,7 @@ def register_routes(app: Flask) -> None:
         """
         with app.extensions["db"]() as db:
             session = current_session(db)
+            limit(app, "transfer", session.user_id, 10)
             attendee = ticketing.Attendee(session.user, db)
             attendee.view_ticket(ticket_id)  # ownership is checked before the body
             data = TransferRequest.model_validate(request.get_json(silent=True))
