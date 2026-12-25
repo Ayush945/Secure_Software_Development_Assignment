@@ -1,4 +1,5 @@
 bin/
+.venv-sbom/
 .venv/
 venv/
 __pycache__/
