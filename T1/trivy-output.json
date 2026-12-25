@@ -4,6 +4,7 @@
     "Version": "0.77.0"
   },
   "ReportID": "01a2ae82-b6b6-75be-ab7f-b2c4c10d7587",
+  "StudentID":"260463010",
   "CreatedAt": "2026-12-25T18:42:11.766381155Z",
   "ArtifactName": "/workspace/sbom.json",
   "ArtifactType": "cyclonedx",
