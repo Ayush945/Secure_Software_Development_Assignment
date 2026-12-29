@@ -1,0 +1,123 @@
+{
+  "proof_tree": {
+    "rule": "T-Seq",
+    "judgement": "Γ,low ⊢ while balance > 5000 do balance := balance - 100 ; reviewCount := applyReview(reviewCount) ; if reviewCount > balance / 1000 then logError(\"Account requires review\")",
+    "premises": [
+      {
+        "rule": "T-While",
+        "judgement": "Γ,low ⊢ while balance > 5000 do balance := balance - 100",
+        "premises": [
+          {
+            "rule": "T-Assign",
+            "judgement": "Γ,high ⊢ balance := balance - 100",
+            "premises": [
+              "high ⊔ high ⊑ Γ(balance) = high (holds)",
+              {
+                "rule": "T-BinOp",
+                "judgement": "Γ ⊢ balance - 100 : high",
+                "premises": [
+                  {
+                    "rule": "T-Var",
+                    "judgement": "Γ ⊢ balance : high",
+                    "premises": ["Γ(balance) = high"]
+                  },
+                  {
+                    "rule": "T-Const",
+                    "judgement": "Γ ⊢ 100 : low",
+                    "premises": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "rule": "T-BinOp",
+            "judgement": "Γ ⊢ balance > 5000 : high",
+            "premises": [
+              {
+                "rule": "T-Var",
+                "judgement": "Γ ⊢ balance : high",
+                "premises": ["Γ(balance) = high"]
+              },
+              {
+                "rule": "T-Const",
+                "judgement": "Γ ⊢ 5000 : low",
+                "premises": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "rule": "T-Seq",
+        "judgement": "Γ,low ⊢ reviewCount := applyReview(reviewCount) ; if reviewCount > balance / 1000 then logError(\"Account requires review\")",
+        "premises": [
+          {
+            "rule": "T-Assign",
+            "judgement": "Γ,low ⊢ reviewCount := applyReview(reviewCount)",
+            "premises": [
+              "low ⊔ low ⊑ Γ(reviewCount) = low (holds)",
+              {
+                "rule": "T-Call",
+                "judgement": "Γ ⊢ applyReview(reviewCount) : low",
+                "premises": [
+                  {
+                    "rule": "T-Var",
+                    "judgement": "Γ ⊢ reviewCount : low",
+                    "premises": ["Γ(reviewCount) = low"]
+                  },
+                  "low ⊑ low (argument fits parameter of applyReview : low → low)"
+                ]
+              }
+            ]
+          },
+          {
+            "rule": "T-If",
+            "judgement": "Γ,low ⊢ if reviewCount > balance / 1000 then logError(\"Account requires review\")",
+            "premises": [
+              {
+                "rule": "T-LogError",
+                "judgement": "Γ,high ⊢ logError(\"Account requires review\")",
+                "premises": [
+                  {
+                    "rule": "T-Const",
+                    "judgement": "Γ ⊢ \"Account requires review\" : low",
+                    "premises": []
+                  },
+                  "low ⊔ high ⊑ low (FAILS)"
+                ]
+              },
+              {
+                "rule": "T-BinOp",
+                "judgement": "Γ ⊢ reviewCount > balance / 1000 : high",
+                "premises": [
+                  {
+                    "rule": "T-Var",
+                    "judgement": "Γ ⊢ reviewCount : low",
+                    "premises": ["Γ(reviewCount) = low"]
+                  },
+                  {
+                    "rule": "T-BinOp",
+                    "judgement": "Γ ⊢ balance / 1000 : high",
+                    "premises": [
+                      {
+                        "rule": "T-Var",
+                        "judgement": "Γ ⊢ balance : high",
+                        "premises": ["Γ(balance) = high"]
+                      },
+                      {
+                        "rule": "T-Const",
+                        "judgement": "Γ ⊢ 1000 : low",
+                        "premises": []
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
