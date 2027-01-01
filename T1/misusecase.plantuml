@@ -256,7 +256,6 @@ HijackSession ..> tm_Flow_ticket_list_request : <<threatens>>
 HijackSession ..> tm_Flow_single_ticket_request : <<threatens>>
 HijackSession ..> tm_Flow_transfer_request : <<threatens>>
 
-
 tm_Flow_ticket_list_request ..> SecureSessions : <<include>>
 tm_Flow_ticket_list_request ..> EnforceHttps : <<include>>
 tm_Flow_single_ticket_request ..> SecureSessions : <<include>>

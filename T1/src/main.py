@@ -6,6 +6,8 @@ The routes that should be implemented are described in API.md.
 
 from __future__ import annotations
 
+import os
+
 from flask import Flask, jsonify, request, g
 from pydantic import ValidationError
 from sqlalchemy import select
@@ -94,6 +96,7 @@ def register_routes(app: Flask) -> None:
     def register():
         """tm.Process.Authentication
         tm.Flow.attendee_registration_request
+        tm.Flow.attendee_registration_response
         """
         limit(app, "register", request.remote_addr, 60)
         data = RegisterRequest.model_validate(request.get_json(silent=True))
@@ -112,13 +115,17 @@ def register_routes(app: Flask) -> None:
         tm.Flow.attendee_login_request
         tm.Flow.organizer_login_request
         tm.Flow.credential_query
+        tm.Flow.attendee_login_response
+        tm.Flow.organizer_login_response
+        tm.Flow.credential_result
         """
         data = LoginRequest.model_validate(request.get_json(silent=True))
         limiter = app.extensions["limiter"]
-        name_key = ("login-user", data.username)
+        user_and_address = (data.username, request.remote_addr)
+        name_key = ("login-user", user_and_address)
         address_key = ("login-address", request.remote_addr)
         limit(app, "login-address", request.remote_addr, 30, 300)
-        limit(app, "login-user", data.username, 5, 300)
+        limit(app, "login-user", user_and_address, 5, 300)
         with app.extensions["db"]() as db:
             user = db.scalar(select(ticketing.User).where(
                 ticketing.User.username == data.username))
@@ -142,9 +149,14 @@ def register_routes(app: Flask) -> None:
         """tm.Process.Authentication
         tm.Flow.attendee_logout_request
         tm.Flow.organizer_logout_request
+        tm.Flow.attendee_logout_response
+        tm.Flow.organizer_logout_response
+        tm.Flow.logout_token_check
+        tm.Flow.logout_token_result
         """
         with app.extensions["db"]() as db:
             session = current_session(db)
+            limit(app, "logout", session.user_id, 30)
             audit("logout", user=session.user.username)
             session.user.log_out(session.token_hash)
         return "", 204
@@ -155,10 +167,13 @@ def register_routes(app: Flask) -> None:
         tm.Flow.create_event_request
         tm.Flow.event_token_check
         tm.Flow.event_data_write
+        tm.Flow.create_event_response
+        tm.Flow.event_token_result
         """
         with app.extensions["db"]() as db:
             session = current_session(db)
             require_role(session, "organizer")
+            limit(app, "create-event", session.user_id, 30)
             data = CreateEventRequest.model_validate(request.get_json(silent=True))
             event = ticketing.Event(
                 **data.model_dump(),
@@ -178,10 +193,13 @@ def register_routes(app: Flask) -> None:
         tm.Flow.event_token_check
         tm.Flow.event_query
         tm.Flow.event_data_write
+        tm.Flow.publish_event_response
+        tm.Flow.event_token_result
         """
         with app.extensions["db"]() as db:
             session = current_session(db)
             event = owned_event(db, event_id, session)
+            limit(app, "publish", session.user_id, 30)
             event.published = True
             db.commit()
             audit("publish_event", user=session.user.username, event=event.id)
@@ -194,6 +212,8 @@ def register_routes(app: Flask) -> None:
         tm.Flow.event_token_check
         tm.Flow.event_query
         tm.Flow.event_data_write
+        tm.Flow.add_promo_code_response
+        tm.Flow.event_token_result
         """
         with app.extensions["db"]() as db:
             session = current_session(db)
@@ -213,6 +233,8 @@ def register_routes(app: Flask) -> None:
         """tm.Process.Event_Management
         tm.Flow.event_search_request
         tm.Flow.event_token_check
+        tm.Flow.event_search_response
+        tm.Flow.event_token_result
         """
         with app.extensions["db"]() as db:
             optional_session(db)
@@ -230,9 +252,13 @@ def register_routes(app: Flask) -> None:
         tm.Flow.organizer_event_view_request
         tm.Flow.event_token_check
         tm.Flow.event_query
+        tm.Flow.attendee_event_view_response
+        tm.Flow.organizer_event_view_response
+        tm.Flow.event_token_result
         """
         with app.extensions["db"]() as db:
             session = optional_session(db)
+            limit(app, "view-event", request.remote_addr, 120)
             event = db.get(ticketing.Event, event_id)
             is_creator = (event is not None and session is not None
                           and event.organizer_id == session.user_id)
@@ -245,6 +271,8 @@ def register_routes(app: Flask) -> None:
         """tm.Process.Ticket_Purchase
         tm.Flow.purchase_request
         tm.Flow.purchase_token_check
+        tm.Flow.purchase_response
+        tm.Flow.purchase_token_result
         """
         with app.extensions["db"]() as db:
             session = current_session(db)
@@ -264,9 +292,12 @@ def register_routes(app: Flask) -> None:
         """tm.Process.Ticket_Access
         tm.Flow.ticket_list_request
         tm.Flow.access_token_check
+        tm.Flow.ticket_list_response
+        tm.Flow.access_token_result
         """
         with app.extensions["db"]() as db:
             session = current_session(db)
+            limit(app, "list-tickets", session.user_id, 120)
             tickets = ticketing.Attendee(session.user, db).list_tickets()
             return jsonify([t.to_dict() for t in tickets]), 200
 
@@ -275,9 +306,12 @@ def register_routes(app: Flask) -> None:
         """tm.Process.Ticket_Access
         tm.Flow.single_ticket_request
         tm.Flow.access_token_check
+        tm.Flow.single_ticket_response
+        tm.Flow.access_token_result
         """
         with app.extensions["db"]() as db:
             session = current_session(db)
+            limit(app, "view-ticket", session.user_id, 60)
             ticket = ticketing.Attendee(session.user, db).view_ticket(ticket_id)
             return jsonify(ticket.to_dict()), 200
 
@@ -286,6 +320,8 @@ def register_routes(app: Flask) -> None:
         """tm.Process.Ticket_Transfer
         tm.Flow.transfer_request
         tm.Flow.transfer_token_check
+        tm.Flow.transfer_response
+        tm.Flow.transfer_token_result
         """
         with app.extensions["db"]() as db:
             session = current_session(db)
@@ -300,4 +336,6 @@ def register_routes(app: Flask) -> None:
 
 
 if __name__ == "__main__":
-    create_app().run()
+    # HTTPS is used when both certificate files are given. Without them: HTTP, for local work only.
+    cert, key = os.environ.get("TLS_CERT"), os.environ.get("TLS_KEY")
+    create_app().run(ssl_context=(cert, key) if cert and key else None)

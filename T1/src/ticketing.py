@@ -86,6 +86,7 @@ class Attendee:
     @classmethod
     def browse_events(cls, db: Any, search_text: str = "") -> list[Event]:
         """tm.Flow.event_query
+        tm.Flow.event_result
 
         Published events that have not happened yet, optionally filtered by text.
         """
@@ -99,6 +100,7 @@ class Attendee:
     def purchase_ticket(self, event_id: int, promo_code: str | None = None) -> Ticket:
         """tm.Flow.purchase_query
         tm.Flow.ticket_record
+        tm.Flow.purchase_data_result
         """
         event = self.db.get(Event, event_id)
         if event is None or not event.published:
@@ -124,12 +126,16 @@ class Attendee:
         return ticket
 
     def list_tickets(self) -> list[Ticket]:
-        """tm.Flow.ticket_query"""
+        """tm.Flow.ticket_query
+        tm.Flow.ticket_result
+        """
         query = select(Ticket).where(Ticket.owner_id == self.user.id).order_by(Ticket.id)
         return list(self.db.scalars(query))
 
     def view_ticket(self, ticket_id: int) -> Ticket:
-        """tm.Flow.ticket_query"""
+        """tm.Flow.ticket_query
+        tm.Flow.ticket_result
+        """
         # Ownership is part of the query, so another user's ticket is never loaded.
         ticket = self.db.scalar(select(Ticket).where(
             Ticket.id == ticket_id, Ticket.owner_id == self.user.id))
@@ -140,6 +146,8 @@ class Attendee:
     def transfer_ticket(self, ticket_id: int, recipient_username_or_email: str) -> Ticket:
         """tm.Flow.ownership_query
         tm.Flow.recipient_query
+        tm.Flow.ownership_result
+        tm.Flow.recipient_result
         """
         ticket = self.view_ticket(ticket_id)  # 404 unless this user owns it
 

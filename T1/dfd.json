@@ -819,8 +819,8 @@
                   "status": "Open",
                   "severity": "Medium",
                   "type": "Denial of service",
-                  "description": "Wildcard-heavy searches, huge descriptions or mass creation of events and promo codes degrade the service.",
-                  "mitigation": "Parameterised queries via ORM\nRate limiting of sensitive endpoints\nRequest-size and input-length limits\n",
+                  "description": "Repeated searches, very large descriptions or mass creation of events and promo codes slow the service.",
+                  "mitigation": "Search text limited to 100 characters and compared in Python, not placed in a database command\nRate limiting of sensitive endpoints\nRequest-size and input-length limits",
                   "modelType": "STRIDE",
                   "new": false,
                   "number": 14,
@@ -2095,7 +2095,7 @@
                   "status": "Open",
                   "severity": "Medium",
                   "type": "Tampering",
-                  "description": "SQL injection through the search term or ids.",
+                  "description": "SQL injection through event ids.",
                   "mitigation": "Parameterised queries via ORM",
                   "modelType": "STRIDE",
                   "new": false,
@@ -2121,8 +2121,8 @@
                   "status": "Open",
                   "severity": "Medium",
                   "type": "Denial of service",
-                  "description": "Unbounded LIKE scans.",
-                  "mitigation": "Request-size and input-length limits\nRate limiting of sensitive endpoints",
+                  "description": "Each search reads all upcoming published events, which is slow with many events.",
+                  "mitigation": "Search text limited to 100 characters and compared in Python, not placed in a database command\nRate limiting of sensitive endpoints",
                   "modelType": "STRIDE",
                   "new": false,
                   "number": 121,
@@ -4693,8 +4693,8 @@
                   "status": "Open",
                   "severity": "High",
                   "type": "Tampering",
-                  "description": "Search text crafted for SQL injection or LIKE wildcard abuse.",
-                  "mitigation": "Parameterised queries via ORM\nStrict schema validation of all input",
+                  "description": "Search text written to change a database command.",
+                  "mitigation": "Search text limited to 100 characters and compared in Python, not placed in a database command\nRate limiting of sensitive endpoints",
                   "modelType": "STRIDE",
                   "new": false,
                   "number": 77,
@@ -4719,8 +4719,8 @@
                   "status": "Open",
                   "severity": "Medium",
                   "type": "Denial of service",
-                  "description": "Very long or wildcard-heavy searches; request floods.",
-                  "mitigation": "Request-size and input-length limits\nRate limiting of sensitive endpoints",
+                  "description": "Very long search text or a very large number of searches.",
+                  "mitigation": "Search text limited to 100 characters and compared in Python, not placed in a database command\nRate limiting of sensitive endpoints",
                   "modelType": "STRIDE",
                   "new": false,
                   "number": 79,
@@ -5374,7 +5374,7 @@
                   "status": "Open",
                   "severity": "Low",
                   "type": "Denial of service",
-                  "description": "Mass fake registrations flood User store.",
+                  "description": "Mass fake registrations flood Users.",
                   "mitigation": "Rate limiting of sensitive endpoints\nRequest-size and input-length limits",
                   "modelType": "STRIDE",
                   "new": false,
@@ -7921,12 +7921,214 @@
                 "y": 150.0
               }
             ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "logout_token_check",
+              "description": "Hash of the bearer token sent with a logout request.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "SQL (local)",
+              "threats": [
+                {
+                  "id": "1406fb52-6605-4802-82bf-0feb4dff1d77",
+                  "title": "New STRIDE threat",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Tampering",
+                  "description": "Expired or logged-out token accepted at logout.",
+                  "mitigation": "Opaque random session tokens, stored hashed, with expiry\nBearer-token authentication",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 222,
+                  "score": ""
+                },
+                {
+                  "id": "d4c08058-e7f8-4dfe-abae-3cb6826e8a01",
+                  "title": "New STRIDE threat",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Information disclosure",
+                  "description": "Token or its hash exposed in logs.",
+                  "mitigation": "Do not record tokens in logs\nOpaque random session tokens, stored hashed, with expiry",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 223,
+                  "score": ""
+                },
+                {
+                  "id": "47c9ebdb-dffe-4c16-ba45-62aa78f570ab",
+                  "title": "New STRIDE threat",
+                  "status": "Open",
+                  "severity": "Low",
+                  "type": "Denial of service",
+                  "description": "Repeated logout requests cause many session lookups.",
+                  "mitigation": "Rate limiting of sensitive endpoints",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 224,
+                  "score": ""
+                }
+              ],
+              "trustBoundaryIds": [
+                "fff56487-a3e3-4a04-ae6a-d0d46e12b261",
+                "0ec909da-fe05-4809-a631-6b3370515933"
+              ],
+              "threatFrequency": {
+                "tampering": 1,
+                "informationDisclosure": 1,
+                "denialOfService": 1
+              }
+            },
+            "labels": [
+              "logout_token_check"
+            ],
+            "id": "20d7fbf6-83c5-456c-98fe-ecb89124bd02",
+            "source": {
+              "cell": "4c6bbea4-a376-4e3a-b93b-be592cef0a4e",
+              "port": "27ba7032-0a7f-4553-b392-54ac537da2a3"
+            },
+            "target": {
+              "cell": "28fcd513-974b-4b67-b3e5-c4ac673fbd78",
+              "port": "2a54760c-6cb1-4a15-ae62-6f8b126be98d"
+            },
+            "vertices": [
+              {
+                "x": 995.0,
+                "y": 55.0
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "logout_token_result",
+              "description": "Matching session or nothing.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "SQL (local)",
+              "threats": [
+                {
+                  "id": "0a64061b-d755-41fe-a84a-0dc6bad04cfa",
+                  "title": "Tampering on flow",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Tampering",
+                  "description": "Session result altered so another user's session is removed.",
+                  "mitigation": "Database connection and file hardening\nDatabase integrity constraints",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 225,
+                  "score": ""
+                },
+                {
+                  "id": "05b272ba-1ffa-4a71-b5ad-ca161b25d67c",
+                  "title": "New STRIDE threat",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Information disclosure",
+                  "description": "Token or its hash exposed in logs.",
+                  "mitigation": "Do not record tokens in logs\nOpaque random session tokens, stored hashed, with expiry",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 226,
+                  "score": ""
+                },
+                {
+                  "id": "56fb9cd7-dc33-4c0c-8291-a5cff262655e",
+                  "title": "Denial of service on flow",
+                  "status": "Open",
+                  "severity": "Low",
+                  "type": "Denial of service",
+                  "description": "Repeated logout requests cause many session lookups.",
+                  "mitigation": "Rate limiting of sensitive endpoints",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 227,
+                  "score": ""
+                }
+              ],
+              "trustBoundaryIds": [
+                "fff56487-a3e3-4a04-ae6a-d0d46e12b261",
+                "0ec909da-fe05-4809-a631-6b3370515933"
+              ],
+              "threatFrequency": {
+                "tampering": 1,
+                "informationDisclosure": 1,
+                "denialOfService": 1
+              }
+            },
+            "labels": [
+              "logout_token_result"
+            ],
+            "id": "edc52add-de94-4c92-9ed9-a8462ee1e4ea",
+            "source": {
+              "cell": "28fcd513-974b-4b67-b3e5-c4ac673fbd78",
+              "port": "2a54760c-6cb1-4a15-ae62-6f8b126be98d"
+            },
+            "target": {
+              "cell": "4c6bbea4-a376-4e3a-b93b-be592cef0a4e",
+              "port": "27ba7032-0a7f-4553-b392-54ac537da2a3"
+            },
+            "vertices": [
+              {
+                "x": 995.0,
+                "y": -25.0
+              }
+            ]
           }
         ]
       }
     ],
     "diagramTop": 1,
     "reviewer": "",
-    "threatTop": 221
+    "threatTop": 227
   }
 }

@@ -30,8 +30,8 @@ class CreateEventRequest(BaseModel):
     @field_validator("date", mode="before")
     @classmethod
     def date_must_be_text(cls, value):
-        if not isinstance(value, str):
-            raise ValueError("date must be an ISO 8601 string")
+        if not isinstance(value, str) or "T" not in value:
+            raise ValueError("date must be an ISO 8601 date and time")
         return value
 
     @field_validator("date")
