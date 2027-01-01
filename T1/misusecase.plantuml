@@ -225,4 +225,35 @@ tm_Flow_organizer_login_request ..> SecureSessions           : <<include>>
 tm_Flow_organizer_login_request ..> HashPasswords            : <<include>>
 tm_Flow_organizer_login_request ..> EnforceHttps             : <<include>>
 
+
+' Added links: authentication, roles, logging, stolen tokens
+tm_Flow_purchase_request ..> AuthenticateToken : <<include>>
+tm_Flow_attendee_logout_request ..> AuthenticateToken : <<include>>
+tm_Flow_organizer_logout_request ..> AuthenticateToken : <<include>>
+tm_Flow_organizer_event_view_request ..> AuthenticateToken : <<include>>
+tm_Flow_create_event_request ..> AuthenticateToken : <<include>>
+tm_Flow_publish_event_request ..> AuthenticateToken : <<include>>
+tm_Flow_add_promo_code_request ..> AuthenticateToken : <<include>>
+tm_Flow_purchase_request ..> EnforceRoles : <<include>>
+tm_Flow_purchase_request ..> RateLimit : <<include>>
+tm_Flow_add_promo_code_request ..> RateLimit : <<include>>
+tm_Flow_attendee_login_request ..> ValidateInput : <<include>>
+tm_Flow_organizer_login_request ..> ValidateInput : <<include>>
+tm_Flow_create_event_request ..> ValidateInput : <<include>>
+tm_Flow_add_promo_code_request ..> ValidateInput : <<include>>
+tm_Flow_attendee_login_request ..> AuditLog : <<include>>
+tm_Flow_organizer_login_request ..> AuditLog : <<include>>
+tm_Flow_attendee_logout_request ..> AuditLog : <<include>>
+tm_Flow_organizer_logout_request ..> AuditLog : <<include>>
+tm_Flow_create_event_request ..> AuditLog : <<include>>
+tm_Flow_publish_event_request ..> AuditLog : <<include>>
+tm_Flow_add_promo_code_request ..> AuditLog : <<include>>
+MaliciousOrganizer --> DenyAction
+DenyAction ..> tm_Flow_create_event_request : <<threatens>>
+DenyAction ..> tm_Flow_publish_event_request : <<threatens>>
+DenyAction ..> tm_Flow_add_promo_code_request : <<threatens>>
+HijackSession ..> tm_Flow_ticket_list_request : <<threatens>>
+HijackSession ..> tm_Flow_single_ticket_request : <<threatens>>
+HijackSession ..> tm_Flow_transfer_request : <<threatens>>
+
 @enduml
